@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solunis Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for Solunis, the Solar Lunar Intelligence System.">
+    <link id="favicon" rel="icon" type="image/png" href="./solunis_logo_dark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #060912;
+            --bg-secondary: #0c1121;
+            --bg-card: rgba(15, 22, 40, 0.78);
+            --text-primary: #eef0f8;
+            --text-secondary: #98a7c1;
+            --text-muted: #66748f;
+            --gold: #e8b84b;
+            --jade: #56c9a0;
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #faf8f4;
+            --bg-secondary: #f2ede4;
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --text-primary: #14100a;
+            --text-secondary: #5b5144;
+            --text-muted: #8d8476;
+            --gold: #c8860e;
+            --jade: #2a9870;
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background:
+                radial-gradient(circle at top, rgba(232, 184, 75, 0.12), transparent 32%),
+                radial-gradient(circle at 85% 20%, rgba(86, 201, 160, 0.10), transparent 24%),
+                var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page-shell {
+            min-height: 100vh;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            background: rgba(10, 16, 30, 0.72);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            display: block;
+            width: auto;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            width: min(980px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+
+        .hero {
+            padding: 5rem 0 2.5rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.78rem;
+            margin-bottom: 1rem;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 999px;
+            background: var(--gold);
+            box-shadow: 0 0 0 8px rgba(232, 184, 75, 0.12);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(2.3rem, 5vw, 4.4rem);
+            line-height: 1.02;
+        }
+
+        .hero p {
+            max-width: 48rem;
+            margin: 1.2rem 0 0;
+            color: var(--text-secondary);
+            font-size: 1.04rem;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.5rem;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .policy-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin: 1.5rem 0 4rem;
+        }
+
+        .policy-card p,
+        .policy-card li {
+            color: var(--text-secondary);
+        }
+
+        .policy-card p {
+            margin: 0 0 1rem;
+        }
+
+        .policy-card h2 {
+            margin: 2rem 0 0.75rem;
+            font-size: 1.35rem;
+            font-family: var(--font-display);
+            color: var(--text-primary);
+        }
+
+        .policy-card h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .policy-card ul {
+            margin: 0 0 1rem 1.25rem;
+            padding: 0;
+        }
+
+        .policy-card li+li {
+            margin-top: 0.45rem;
+        }
+
+        .notice {
+            padding: 1rem 1.1rem;
+            border-left: 3px solid var(--jade);
+            background: rgba(86, 201, 160, 0.08);
+            border-radius: 14px;
+            margin: 1rem 0 1.35rem;
+        }
+
+        .notice p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer {
+            padding: 0 0 3rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                padding: 0.95rem 1rem;
+            }
+
+            .hero {
+                padding-top: 3.5rem;
+            }
+
+            .policy-card {
+                padding: 1.35rem;
+                border-radius: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a href="/index.html" class="brand">
+                <img
+                    id="siteLogo"
+                    class="brand-logo"
+                    src="./solunis_logo_dark.png"
+                    alt="Solunis"
+                    width="3055"
+                    height="2766">
+            </a>
+            <a class="back-link" href="/index.html">Back to site</a>
+        </header>
+
+        <main class="container">
+            <section class="hero">
+                <div class="eyebrow">Privacy Policy</div>
+                <h1>Your data,<br>handled with care.</h1>
+                <p>Solunis, the Solar Lunar Intelligence System, provides calendar intelligence, observance context,
+                    astronomical timing, and reminder workflows. This page explains what information may be used when
+                    you use the app and how that information is handled.</p>
+                <div class="meta-row">
+                    <div class="meta-pill">Last updated: March 23, 2026</div>
+                    <div class="meta-pill">Applies to: Solunis apps and website</div>
+                </div>
+            </section>
+
+            <section class="policy-card">
+                <div class="notice">
+                    <p>This page is a project privacy policy draft for Solunis. You should review it with your product
+                        and legal requirements before publishing it as a final production policy.</p>
+                </div>
+
+                <h2>1. Information We Use</h2>
+                <p>Solunis is designed to work with date, time, calendar, observance, and reminder features. Depending
+                    on the feature you use, the app may use:</p>
+                <ul>
+                    <li>Account or contact information if you provide it to us directly</li>
+                    <li>Location information to calculate timezone-sensitive calendar, sunrise, sunset, festival, and
+                        muhurta results</li>
+                    <li>Reminder details you create, such as title, notes, scheduled time, timezone, and alert
+                        preferences</li>
+                    <li>Device and app information needed to keep the app stable, secure, and compatible</li>
+                    <li>Usage and diagnostic information, such as crash reports or performance information</li>
+                </ul>
+
+                <h2>2. Why We Use It</h2>
+                <p>We use information only to operate and improve Solunis. This may include:</p>
+                <ul>
+                    <li>Showing the correct calendar systems, festival dates, and observance context</li>
+                    <li>Calculating astronomical and location-based timing accurately</li>
+                    <li>Scheduling and delivering reminders you create</li>
+                    <li>Saving your preferences, language, tradition, and settings</li>
+                    <li>Maintaining reliability, security, and supportability of the app</li>
+                </ul>
+
+                <h2>3. Location Data</h2>
+                <p>Some Solunis features depend on location. For example, sunrise, sunset, local observances,
+                    timezone-aware reminders, and calendar defaults may rely on your current place or approximate
+                    location.</p>
+                <p>If you do not grant precise location access, Solunis may still use a manually selected city, saved
+                    timezone, or approximate location when supported.</p>
+
+                <h2>4. Reminders and Notifications</h2>
+                <p>When you create reminders, Solunis stores the information needed to trigger those reminders on time.
+                    This may include:</p>
+                <ul>
+                    <li>Reminder title and optional notes</li>
+                    <li>Scheduled date and time</li>
+                    <li>Timezone information</li>
+                    <li>Notification or audio preferences</li>
+                </ul>
+                <p>Reminder data is used only to provide reminder functionality and related user experience features.
+                </p>
+
+                <h2>5. Calendar and Observance Data</h2>
+                <p>Solunis may process selected traditions, countries, regional preferences, or institution-specific
+                    settings so the app can show the right calendar systems, holidays, observances, and festival rules
+                    for your context.</p>
+
+                <h2>6. Data Storage</h2>
+                <p>Some settings and reminder information may be stored on your device so the app can continue working
+                    properly between sessions. If cloud sync, online accounts, or server-side storage are added in the
+                    future, this policy should be updated to reflect those details clearly.</p>
+
+                <h2>7. Sharing of Information</h2>
+                <p>We do not sell your personal information. Information may be shared only when necessary to:</p>
+                <ul>
+                    <li>Provide core app functionality through service providers or infrastructure partners</li>
+                    <li>Comply with legal obligations</li>
+                    <li>Protect the rights, security, and safety of users, the service, or the public</li>
+                </ul>
+
+                <h2>8. Analytics and Diagnostics</h2>
+                <p>We may use limited technical diagnostics, crash reporting, or performance data to understand
+                    reliability issues and improve the product. This information should be limited to what is reasonably
+                    necessary for maintenance and improvement.</p>
+
+                <h2>9. Your Choices</h2>
+                <p>You may be able to control or update information through your device settings or the Solunis app,
+                    including:</p>
+                <ul>
+                    <li>Location permissions</li>
+                    <li>Notification permissions</li>
+                    <li>Saved reminders</li>
+                    <li>Saved timezone, language, or tradition preferences</li>
+                </ul>
+
+                <h2>10. Data Retention</h2>
+                <p>We keep information only for as long as it is needed for the feature involved, for operational
+                    support, or to meet legal and security obligations. Device-stored preferences and reminders may
+                    remain until you change or delete them.</p>
+
+                <h2>11. Children’s Privacy</h2>
+                <p>Solunis is not intended to knowingly collect personal information from children in violation of
+                    applicable law. If you believe information from a child has been provided improperly, it should be
+                    removed as required by law and platform policy.</p>
+
+                <h2>12. Security</h2>
+                <p>We take reasonable measures to protect information used by Solunis. However, no method of storage or
+                    transmission is completely secure, so no absolute guarantee can be made.</p>
+
+                <h2>13. Changes to This Policy</h2>
+                <p>We may update this policy from time to time as Solunis evolves. If material changes are made, the
+                    updated date at the top of this page should be revised and, where appropriate, users should be
+                    notified.</p>
+
+                <h2>14. Contact</h2>
+                <p>If you have questions about this Privacy Policy or how Solunis handles data, add your support or
+                    privacy contact details here before publication.</p>
+            </section>
+
+            <div class="footer">
+                <p>Solunis Privacy Policy draft. Review before production release.</p>
+            </div>
+        </main>
+    </div>
+    <script>
+        const themeAssets = {
+            dark: './solunis_logo_dark.png',
+            light: './solunis_logo_light.png'
+        };
+
+        function applyThemeAssets(theme) {
+            const logo = document.getElementById('siteLogo');
+            const favicon = document.getElementById('favicon');
+            const asset = themeAssets[theme] || themeAssets.dark;
+
+            if (logo) {
+                logo.src = asset;
+            }
+
+            if (favicon) {
+                favicon.href = asset;
+            }
+        }
+
+        (function initTheme() {
+            const saved = localStorage.getItem('solunis-theme');
+            const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            const theme = saved || preferred;
+            document.documentElement.setAttribute('data-theme', theme);
+            applyThemeAssets(theme);
+        })();
+    </script>
+</body>
+
+</html>

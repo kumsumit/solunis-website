@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solunis — Solar Lunar Intelligence System</title>
+    <meta name="description"
+        content="Solunis means Solar Lunar Intelligence System: a multi-calendar platform for festivals, astronomical timing, observances, and reminders across many calendar systems, traditions, and devices.">
+    <link id="favicon" rel="icon" type="image/png" href="./solunis_logo_dark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════════════════
+   DESIGN SYSTEM — CSS VARIABLES
+═══════════════════════════════════════════ */
+        :root {
+            /* Typography */
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --font-mono: 'DM Mono', monospace;
+
+            /* Motion */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        /* ── DARK THEME ── */
+        [data-theme="dark"] {
+            --bg-primary: #060912;
+            --bg-secondary: #0c1121;
+            --bg-card: #0f1628;
+            --bg-card-hover: #141c38;
+            --bg-glass: rgba(15, 22, 40, 0.7);
+            --bg-code: #080f1e;
+
+            --text-primary: #eef0f8;
+            --text-secondary: #8a9ab5;
+            --text-muted: #4a5670;
+            --text-accent: #f0c060;
+
+            --gold: #e8b84b;
+            --gold-dim: #8a6c28;
+            --gold-glow: rgba(232, 184, 75, 0.18);
+            --silver: #c4cde0;
+            --lunar: #8da8cc;
+            --solar: #f5c842;
+            --jade: #56c9a0;
+            --rose: #e07080;
+            --celestial: #7ab0e8;
+
+            --border: rgba(255, 255, 255, 0.07);
+            --border-accent: rgba(232, 184, 75, 0.25);
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+
+            --orbital-bg: radial-gradient(ellipse at 50% 40%, #0e1a38 0%, #060912 70%);
+        }
+
+        /* ── LIGHT THEME ── */
+        [data-theme="light"] {
+            --bg-primary: #faf8f4;
+            --bg-secondary: #f2ede4;
+            --bg-card: #ffffff;
+            --bg-card-hover: #fdf9f0;
+            --bg-glass: rgba(255, 255, 255, 0.8);
+            --bg-code: #1a1a2e;
+
+            --text-primary: #14100a;
+            --text-secondary: #5a5040;
+            --text-muted: #9a8f80;
+            --text-accent: #b8860a;
+
+            --gold: #c8860e;
+            --gold-dim: #d4a84b;
+            --gold-glow: rgba(200, 134, 14, 0.12);
+            --silver: #6a7080;
+            --lunar: #4a6898;
+            --solar: #c87814;
+            --jade: #2a9870;
+            --rose: #c04858;
+            --celestial: #3870b8;
+
+            --border: rgba(0, 0, 0, 0.08);
+            --border-accent: rgba(200, 134, 14, 0.3);
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.08);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+
+            --orbital-bg: radial-gradient(ellipse at 50% 40%, #f5ede0 0%, #faf8f4 70%);
+        }
+
+        /* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+        }
+
+        /* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 4rem;
+            background: var(--bg-glass);
+            backdrop-filter: blur(24px) saturate(1.4);
+            -webkit-backdrop-filter: blur(24px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            display: block;
+            width: auto;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 720px) {
+            .brand-logo {
+                height: 38px;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s var(--ease-out-expo);
+            transform-origin: left;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            background: var(--border);
+            border-radius: 14px;
+            border: 1px solid var(--border-accent);
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            transition: transform 0.3s var(--ease-out-expo), background 0.3s;
+            box-shadow: 0 2px 8px rgba(232, 184, 75, 0.4);
+        }
+
+        [data-theme="light"] .theme-toggle::before {
+            transform: translateX(24px);
+        }
+
+        .theme-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.65rem;
+            pointer-events: none;
+        }
+
+        .theme-icon.moon {
+            left: 7px;
+        }
+
+        .theme-icon.sun {
+            right: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all 0.25s var(--ease-out-expo);
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #0a0800;
+            border-color: var(--gold);
+        }
+
+        .btn-primary:hover {
+            background: var(--solar);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px var(--gold-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-glow);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-lg {
+            padding: 0.9rem 2.25rem;
+            font-size: 1rem;
+            border-radius: 8px;
+        }
+
+        /* ═══════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            background: var(--orbital-bg);
+        }
+
+        /* ── ORBITAL SYSTEM (Pure CSS) ── */
+        .orbital-system {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            width: 700px;
+            height: 700px;
+            pointer-events: none;
+        }
+
+        /* Stars */
+        .star-field {
+            position: absolute;
+            inset: -200px;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--silver);
+            border-radius: 50%;
+            animation: starTwinkle var(--sd, 3s) ease-in-out infinite;
+            animation-delay: var(--sdl, 0s);
+            opacity: var(--so, 0.4);
+        }
+
+        @keyframes starTwinkle {
+
+            0%,
+            100% {
+                opacity: var(--so, 0.4);
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.6);
+            }
+        }
+
+        /* Sun */
+        .sun-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff5cc 0%, #f5c842 35%, #e8923a 70%, #c4601a 100%);
+            box-shadow:
+                0 0 0 12px rgba(245, 200, 66, 0.08),
+                0 0 0 28px rgba(245, 200, 66, 0.05),
+                0 0 60px rgba(245, 200, 66, 0.35),
+                0 0 120px rgba(232, 146, 58, 0.2);
+            animation: sunPulse 5s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes sunPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 12px rgba(245, 200, 66, 0.08), 0 0 0 28px rgba(245, 200, 66, 0.05),
+                    0 0 60px rgba(245, 200, 66, 0.35), 0 0 120px rgba(232, 146, 58, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 0 16px rgba(245, 200, 66, 0.10), 0 0 0 40px rgba(245, 200, 66, 0.06),
+                    0 0 80px rgba(245, 200, 66, 0.45), 0 0 160px rgba(232, 146, 58, 0.25);
+            }
+        }
+
+        /* Orbit rings */
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1px solid;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-1 {
+            width: 88px;
+            height: 66px;
+            border-color: rgba(141, 168, 204, 0.14);
+        }
+
+        .orbit-2 {
+            width: 280px;
+            height: 212px;
+            border-color: rgba(141, 168, 204, 0.08);
+        }
+
+        .orbit-3 {
+            width: 500px;
+            height: 420px;
+            border-color: rgba(141, 168, 204, 0.05);
+        }
+
+        .earth-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            z-index: 8;
+            will-change: transform;
+        }
+
+        .earth-body {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.18) 18%, transparent 28%),
+                radial-gradient(circle at 65% 68%, rgba(32, 85, 146, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 42% 38%, #8cd6ff 0%, #4096d4 45%, #1f5f98 72%, #153d67 100%);
+            box-shadow:
+                0 0 18px rgba(122, 176, 232, 0.4),
+                0 0 34px rgba(56, 112, 184, 0.18);
+            overflow: hidden;
+        }
+
+        .earth-body::before,
+        .earth-body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(82, 178, 116, 0.92);
+            filter: saturate(1.1);
+        }
+
+        .earth-body::before {
+            width: 16px;
+            height: 10px;
+            top: 9px;
+            left: 6px;
+            transform: rotate(-18deg);
+            box-shadow:
+                8px 8px 0 -3px rgba(72, 156, 98, 0.9),
+                16px 5px 0 -5px rgba(72, 156, 98, 0.82);
+        }
+
+        .earth-body::after {
+            width: 12px;
+            height: 8px;
+            right: 5px;
+            bottom: 9px;
+            transform: rotate(24deg);
+            box-shadow: -12px -8px 0 -4px rgba(72, 156, 98, 0.82);
+        }
+
+        .earth-orbit>.orbit-ring {
+            top: 0;
+            left: 0;
+        }
+
+        .moon-orbit {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            will-change: transform;
+        }
+
+        .moon-body {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f7fbff 0%, #cfd9e8 52%, #7a879d 100%);
+            box-shadow:
+                0 0 10px rgba(196, 205, 224, 0.45),
+                0 0 18px rgba(196, 205, 224, 0.18);
+        }
+
+        /* ── HERO CONTENT ── */
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--gold-glow);
+            border: 1px solid var(--border-accent);
+            padding: 0.4rem 1.1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2.25rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.8s var(--ease-out-expo) both;
+        }
+
+        .eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: eyebrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes eyebrowPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.7);
+            }
+        }
+
+        .hero-headline {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.75rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            max-width: 820px;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.8s 0.1s var(--ease-out-expo) both;
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            margin-top: 1.5rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 580px;
+            font-weight: 300;
+            line-height: 1.75;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.8s 0.2s var(--ease-out-expo) both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.8s 0.3s var(--ease-out-expo) both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.8s 0.4s var(--ease-out-expo) both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        /* ── SCROLL INDICATOR ── */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            opacity: 0.4;
+            animation: bounceDown 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-chevron {
+            width: 16px;
+            height: 16px;
+            border-right: 1.5px solid var(--text-muted);
+            border-bottom: 1.5px solid var(--text-muted);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounceDown {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
+        }
+
+        /* ═══════════════════════════════════════════
+   SHARED SECTION STYLES
+═══════════════════════════════════════════ */
+        section {
+            padding: 7rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            max-width: 640px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .section-body {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin-top: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ── Separator ── */
+        .sep {
+            width: 48px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 1.5rem 0;
+        }
+
+        /* ── Fade-in animations triggered by JS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 2 — CAPABILITIES GRID
+═══════════════════════════════════════════ */
+        #capabilities {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cap-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: end;
+            margin-bottom: 4rem;
+        }
+
+        .cap-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        @keyframes capFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes capIconBob {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-4px) scale(1.06);
+            }
+        }
+
+        .cap-cell {
+            background: var(--bg-card);
+            width: 230px;
+            min-height: 230px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            padding: 2rem 1.6rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: background 0.25s, transform 0.25s, border-color 0.25s;
+            cursor: default;
+            box-shadow: var(--shadow-card);
+        }
+
+        .cap-cell.reveal.visible {
+            animation: capFloat 6s ease-in-out infinite;
+        }
+
+        .cap-cell.reveal.visible:nth-child(2n) {
+            animation-delay: 0.8s;
+        }
+
+        .cap-cell.reveal.visible:nth-child(3n) {
+            animation-delay: 1.6s;
+        }
+
+        .cap-cell::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(232, 184, 75, 0.14);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .cap-cell:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--border-accent);
+            box-shadow:
+                0 18px 36px rgba(0, 0, 0, 0.14),
+                0 0 0 1px rgba(232, 184, 75, 0.08);
+        }
+
+        .cap-cell:hover::before {
+            opacity: 1;
+        }
+
+        .cap-icon {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: capIconBob 4.6s ease-in-out infinite;
+        }
+
+        .cap-cell:nth-child(2n) .cap-icon {
+            animation-delay: 0.5s;
+        }
+
+        .cap-cell:nth-child(3n) .cap-icon {
+            animation-delay: 1.1s;
+        }
+
+        .cap-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            color: var(--text-primary);
+        }
+
+        .cap-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            max-width: 16ch;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 3 — PLATFORM AVAILABILITY
+═══════════════════════════════════════════ */
+        #platforms {
+            text-align: center;
+        }
+
+        .platform-headline {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 3.25rem);
+            font-weight: 700;
+            max-width: 680px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.15;
+        }
+
+        .platform-headline em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .platform-sub {
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 3.5rem;
+            font-size: 1.05rem;
+        }
+
+        .platform-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .platform-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.85rem 1.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            transition: all 0.25s var(--ease-out-expo);
+            cursor: default;
+        }
+
+        .platform-pill:hover {
+            border-color: var(--gold);
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--gold-glow);
+        }
+
+        .platform-icon {
+            font-size: 1.15rem;
+        }
+
+        .platform-tagline {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 4 — CALENDARS
+═══════════════════════════════════════════ */
+        #calendars {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cal-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .cal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.75rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s var(--ease-out-expo);
+            cursor: default;
+        }
+
+        .cal-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-glow) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cal-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .cal-card:hover::after {
+            opacity: 1;
+        }
+
+        .cal-flag {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .cal-name {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cal-tradition {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            font-family: var(--font-mono);
+        }
+
+        .cal-features {
+            margin-top: 0.75rem;
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .cal-tag {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.55rem;
+            background: var(--gold-glow);
+            border: 1px solid var(--border-accent);
+            border-radius: 100px;
+            color: var(--gold);
+            font-family: var(--font-mono);
+        }
+
+        .cal-more {
+            grid-column: 1 / -1;
+            background: var(--gold-glow);
+            border: 1px dashed var(--border-accent);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-family: var(--font-mono);
+            letter-spacing: 0.06em;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 5 — WHO IT'S FOR
+═══════════════════════════════════════════ */
+        #audience {
+            text-align: center;
+        }
+
+        .audience-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 700;
+            max-width: 640px;
+            margin: 0 auto 1rem;
+        }
+
+        .audience-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 3.5rem;
+        }
+
+        .audience-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: left;
+            transition: all 0.3s var(--ease-out-expo);
+            cursor: default;
+        }
+
+        .audience-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .audience-emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .audience-role {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .audience-desc {
+            font-size: 0.825rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 6 — FESTIVAL INTELLIGENCE
+═══════════════════════════════════════════ */
+        #festivals {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .festival-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .festival-visual {
+            position: relative;
+            height: 480px;
+        }
+
+        .festival-globe {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(232, 184, 75, 0.12), transparent 60%),
+                radial-gradient(circle at 65% 65%, rgba(86, 201, 160, 0.08), transparent 60%),
+                var(--bg-card);
+            border: 1px solid var(--border);
+            width: 340px;
+            height: 340px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 0 80px rgba(232, 184, 75, 0.06);
+            animation: globePulse 6s ease-in-out infinite;
+        }
+
+        @keyframes globePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 80px rgba(232, 184, 75, 0.06);
+            }
+
+            50% {
+                box-shadow: 0 0 120px rgba(232, 184, 75, 0.12);
+            }
+        }
+
+        /* Festival floating dots */
+        .fest-dot {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            animation: floatDot 4s ease-in-out infinite;
+            animation-delay: var(--fdd, 0s);
+            box-shadow: var(--shadow-card);
+        }
+
+        .fest-dot-icon {
+            font-size: 1rem;
+        }
+
+        @keyframes floatDot {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .fest-dot-1 {
+            top: 8%;
+            left: 5%;
+        }
+
+        .fest-dot-2 {
+            top: 18%;
+            right: 2%;
+            --fdd: 0.6s;
+        }
+
+        .fest-dot-3 {
+            top: 40%;
+            left: 0%;
+            --fdd: 1.1s;
+        }
+
+        .fest-dot-4 {
+            top: 60%;
+            right: 0%;
+            --fdd: 0.3s;
+        }
+
+        .fest-dot-5 {
+            top: 75%;
+            left: 8%;
+            --fdd: 0.9s;
+        }
+
+        .fest-dot-6 {
+            bottom: 8%;
+            right: 5%;
+            --fdd: 1.4s;
+        }
+
+        .festival-types {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .festival-type {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: border-color 0.2s;
+            cursor: default;
+        }
+
+        .festival-type:hover {
+            border-color: var(--border-accent);
+        }
+
+        .ftype-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .ftype-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .ftype-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 7 — INTELLIGENCE ENGINE
+═══════════════════════════════════════════ */
+        #engine {
+            overflow: hidden;
+        }
+
+        .engine-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .engine-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+            opacity: 0.35;
+        }
+
+        .metric-num {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .engine-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .engine-step {
+            display: flex;
+            gap: 1.25rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .engine-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-num {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--gold);
+            background: var(--gold-glow);
+            border: 1px solid var(--border-accent);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 8 — API PLATFORM
+═══════════════════════════════════════════ */
+        #api {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .api-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .api-use-cases {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .api-use-case {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: border-color 0.2s;
+            cursor: default;
+        }
+
+        .api-use-case:hover {
+            border-color: var(--border-accent);
+            color: var(--text-primary);
+        }
+
+        .auc-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .api-tiers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .api-tier {
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .tier-name {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .tier-limit {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .tier-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Code block */
+        .code-window {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .code-titlebar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ff5f57;
+        }
+
+        .dot-y {
+            background: #ffbd2e;
+        }
+
+        .dot-g {
+            background: #28c940;
+        }
+
+        .code-file {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .code-body {
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.77rem;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .c-key {
+            color: #7ab0e8;
+        }
+
+        .c-str {
+            color: #98d982;
+        }
+
+        .c-num {
+            color: #f5c842;
+        }
+
+        .c-bool {
+            color: #f58842;
+        }
+
+        .c-null {
+            color: #e07080;
+        }
+
+        .c-punct {
+            color: #8a9ab5;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 9 — VISION
+═══════════════════════════════════════════ */
+        #vision {
+            text-align: center;
+            padding: 9rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 50%, var(--gold-glow) 0%, transparent 65%),
+                var(--bg-primary);
+            pointer-events: none;
+        }
+
+        .vision-quote {
+            position: relative;
+            z-index: 2;
+        }
+
+        .vision-mark {
+            font-family: var(--font-display);
+            font-size: 8rem;
+            color: var(--gold);
+            opacity: 0.08;
+            line-height: 0.7;
+            user-select: none;
+        }
+
+        .vision-headline {
+            font-family: var(--font-display);
+            font-size: clamp(2.25rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.12;
+            max-width: 760px;
+            margin: 0 auto 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .vision-headline em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .vision-body {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .vision-glyph {
+            margin: 3rem auto 0;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0.4;
+        }
+
+        /* ═══════════════════════════════════════════
+   § 10 — FINAL CTA
+═══════════════════════════════════════════ */
+        #cta-final {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .cta-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta-sub {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-download-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .dl-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 400;
+            transition: all 0.3s var(--ease-out-expo);
+            cursor: pointer;
+        }
+
+        .dl-card:hover {
+            border-color: var(--gold);
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px var(--gold-glow);
+        }
+
+        .dl-icon {
+            font-size: 2rem;
+        }
+
+        .dl-os {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .dl-note {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .cta-enterprise {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer-faiths {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 1rem;
+            opacity: 0.5;
+        }
+
+        /* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1.25rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cap-header,
+            .cal-intro,
+            .engine-layout,
+            .api-layout,
+            .festival-layout {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .cap-grid {
+                gap: 1.25rem;
+            }
+
+            .cal-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .festival-visual {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 5rem 1.25rem;
+            }
+
+            nav {
+                padding: 1rem 1.25rem;
+            }
+
+            .hero-stats {
+                gap: 1.75rem;
+            }
+
+            .cap-grid {
+                gap: 1rem;
+            }
+
+            .cap-cell {
+                width: min(100%, 320px);
+                min-height: 320px;
+            }
+
+            .cal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-download-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .api-tiers {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .orbital-system {
+                width: 400px;
+                height: 400px;
+            }
+
+            .orbit-1 {
+                width: 68px;
+                height: 50px;
+            }
+
+            .orbit-2 {
+                width: 220px;
+                height: 166px;
+            }
+
+            .orbit-3 {
+                width: 340px;
+                height: 286px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+    <nav>
+        <a href="#" class="nav-brand">
+            <img
+                id="siteLogo"
+                class="brand-logo"
+                src="./solunis_logo_dark.png"
+                alt="Solunis"
+                width="3055"
+                height="2766">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#capabilities">Platform</a></li>
+            <li><a href="#calendars">Calendars</a></li>
+            <li><a href="#festivals">Festivals</a></li>
+            <li><a href="#engine">Engine</a></li>
+            <li><a href="#api">API</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon moon">🌙</span>
+                <span class="theme-icon sun">☀️</span>
+            </button>
+            <a href="#cta-final" class="btn btn-primary" style="font-size:0.82rem; padding:0.55rem 1.25rem;">Download
+                App</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════
+     § 1 — HERO
+════════════════════════════════════════ -->
+    <section id="hero">
+
+        <!-- Orbital System -->
+        <div class="orbital-system" aria-hidden="true">
+            <!-- Stars -->
+            <div class="star-field" id="starField"></div>
+            <!-- Orbit rings -->
+            <div class="orbit-ring orbit-2" id="earthOrbitGuide"></div>
+            <div class="orbit-ring orbit-3"></div>
+            <!-- Sun -->
+            <div class="sun-core"></div>
+            <!-- Earth orbiting the Sun, with the Moon orbiting the Earth -->
+            <div class="earth-orbit" id="earthOrbit">
+                <div class="orbit-ring orbit-1" id="moonOrbitGuide"></div>
+                <div class="earth-body"></div>
+                <div class="moon-orbit" id="moonOrbit">
+                    <div class="moon-body"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            Multi-Calendar · Festivals · Reminders
+        </div>
+
+        <h1 class="hero-headline">
+            One place for <br><em>every calendar that matters</em>
+        </h1>
+
+        <p class="hero-sub">
+            <strong>Solunis</strong> means <strong>Solar Lunar Intelligence System</strong>: one cross-platform app for
+            many calendar systems, observances, precise astronomical timing, and reminders.
+        </p>
+
+        <div class="hero-cta">
+            <a href="#cta-final" class="btn btn-primary btn-lg">
+                <span>⬇</span> Download the App
+            </a>
+            <a href="#capabilities" class="btn btn-outline btn-lg">
+                Explore Platform
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">30+</div>
+                <div class="hero-stat-label">Calendar Systems</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">6</div>
+                <div class="hero-stat-label">Platforms</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">Smart</div>
+                <div class="hero-stat-label">Reminders</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">Real-time</div>
+                <div class="hero-stat-label">Festival Updates</div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-chevron"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 2 — CAPABILITIES
+════════════════════════════════════════ -->
+    <section id="capabilities">
+        <div class="container">
+            <div class="cap-header reveal">
+                <div>
+                    <span class="section-label">Core Platform</span>
+                    <h2 class="section-title">Everything a modern calendar platform needs, <em>precisely computed</em>
+                    </h2>
+                </div>
+                <p class="section-body">Solunis brings calendars, observances, festival discovery, and reminder
+                    automation together in one product.</p>
+            </div>
+
+            <div class="cap-grid">
+                <div class="cap-cell reveal reveal-delay-1">
+                    <span class="cap-icon">🌙</span>
+                    <div class="cap-title">Shubh Muhurta Engine</div>
+                    <p class="cap-desc">Tithi, Vara, Nakshatra, Yoga, and Karana computed in real-time. Identify
+                        auspicious windows for ceremonies, decisions, and events.</p>
+                </div>
+                <div class="cap-cell reveal reveal-delay-2">
+                    <span class="cap-icon">🎊</span>
+                    <div class="cap-title">Festival Intelligence</div>
+                    <p class="cap-desc">Detect religious festivals, national holidays, and regional observances for
+                        every faith and country — automatically.</p>
+                </div>
+                <div class="cap-cell reveal reveal-delay-3">
+                    <span class="cap-icon">⏰</span>
+                    <div class="cap-title">Reminder Workflows</div>
+                    <p class="cap-desc">Create reminder schedules for observances, ceremonies, travel, and personal
+                        planning with timezone-aware delivery across devices.</p>
+                </div>
+                <div class="cap-cell reveal reveal-delay-1">
+                    <span class="cap-icon">🌍</span>
+                    <div class="cap-title">National & Regional Holidays</div>
+                    <p class="cap-desc">Government-grade holiday datasets for 190+ countries, with regional and
+                        state-level granularity for enterprise and institutional use.</p>
+                </div>
+                <div class="cap-cell reveal reveal-delay-2">
+                    <span class="cap-icon">🌱</span>
+                    <div class="cap-title">Environmental Global Days</div>
+                    <p class="cap-desc">Earth Day, World Water Day, biodiversity observances, and UN-designated
+                        environmental days tracked and surfaced intelligently.</p>
+                </div>
+                <div class="cap-cell reveal reveal-delay-3">
+                    <span class="cap-icon">📅</span>
+                    <div class="cap-title">Multi-Calendar Switching</div>
+                    <p class="cap-desc">Live conversion between Gregorian, Hijri, Hebrew, Chinese, Buddhist, Nepali,
+                        Vikram Samvat, Malayalam, Tamil, Jain, and many more — simultaneously.</p>
+                </div>
+                <div class="cap-cell reveal reveal-delay-1">
+                    <span class="cap-icon">🔭</span>
+                    <div class="cap-title">Astronomical Precision</div>
+                    <p class="cap-desc">Sub-arcsecond solar and lunar longitude computation. Transition timing accurate
+                        to the second for any global location.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 3 — PLATFORMS
+════════════════════════════════════════ -->
+    <section id="platforms">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Availability</span>
+            </div>
+            <h2 class="platform-headline reveal">
+                <em>Available everywhere.</em><br>Built once.
+            </h2>
+            <p class="platform-sub reveal">Native applications for all major platforms, with a consistent product
+                experience across devices.</p>
+
+            <div class="platform-grid reveal">
+                <div class="platform-pill">
+                    <span class="platform-icon">🪟</span> Windows
+                </div>
+                <div class="platform-pill">
+                    <span class="platform-icon">🍎</span> macOS
+                </div>
+                <div class="platform-pill">
+                    <span class="platform-icon">🐧</span> Linux
+                </div>
+                <div class="platform-pill">
+                    <span class="platform-icon">🤖</span> Android
+                </div>
+                <div class="platform-pill">
+                    <span class="platform-icon">📱</span> iOS
+                </div>
+                <div class="platform-pill">
+                    <span class="platform-icon">🌐</span> Web App
+                </div>
+            </div>
+            <div class="platform-tagline reveal">Unified codebase · Native performance</div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 4 — CALENDARS
+════════════════════════════════════════ -->
+    <section id="calendars">
+        <div class="container">
+            <div class="cal-intro">
+                <div class="reveal">
+                    <span class="section-label">Calendar Systems</span>
+                    <h2 class="section-title">Every tradition's calendar, <em>unified</em></h2>
+                    <div class="sep"></div>
+                    <p class="section-body">Solunis supports a much broader set of sacred, regional, and civil calendar
+                        systems, with real-time synchronization, correct epoch computation, and intercalation handling
+                        for each tradition.</p>
+                </div>
+                <div class="cal-grid reveal">
+                    <div class="cal-card">
+                        <span class="cal-flag">🕉</span>
+                        <div class="cal-name">Hindu Panchanga</div>
+                        <div class="cal-tradition">Vikram Samvat · Shaka Samvat</div>
+                        <div class="cal-features">
+                            <span class="cal-tag">Tithi</span>
+                            <span class="cal-tag">Nakshatra</span>
+                            <span class="cal-tag">Muhurta</span>
+                        </div>
+                    </div>
+                    <div class="cal-card">
+                        <span class="cal-flag">☪️</span>
+                        <div class="cal-name">Hijri Calendar</div>
+                        <div class="cal-tradition">Islamic Lunar · Anno Hegirae</div>
+                        <div class="cal-features">
+                            <span class="cal-tag">Ramadan</span>
+                            <span class="cal-tag">Eid</span>
+                        </div>
+                    </div>
+                    <div class="cal-card">
+                        <span class="cal-flag">✡️</span>
+                        <div class="cal-name">Hebrew Calendar</div>
+                        <div class="cal-tradition">Jewish Lunisolar · Anno Mundi</div>
+                        <div class="cal-features">
+                            <span class="cal-tag">Parasha</span>
+                            <span class="cal-tag">Shabbat</span>
+                        </div>
+                    </div>
+                    <div class="cal-card">
+                        <span class="cal-flag">🐉</span>
+                        <div class="cal-name">Chinese Calendar</div>
+                        <div class="cal-tradition">Sexagenary · Lunisolar System</div>
+                        <div class="cal-features">
+                            <span class="cal-tag">Zodiac</span>
+                            <span class="cal-tag">Solar Terms</span>
+                        </div>
+                    </div>
+                    <div class="cal-card">
+                        <span class="cal-flag">☸️</span>
+                        <div class="cal-name">Buddhist Calendar</div>
+                        <div class="cal-tradition">Buddhist Era · Thai / Sri Lankan</div>
+                        <div class="cal-features">
+                            <span class="cal-tag">Vesak</span>
+                            <span class="cal-tag">Uposatha</span>
+                        </div>
+                    </div>
+                    <div class="cal-card">
+                        <span class="cal-flag">🏔</span>
+                        <div class="cal-name">Nepali Calendar</div>
+                        <div class="cal-tradition">Bikram Sambat · Official Nepal</div>
+                        <div class="cal-features">
+                            <span class="cal-tag">Solar</span>
+                            <span class="cal-tag">BS Era</span>
+                        </div>
+                    </div>
+                    <div class="cal-more">
+                        + Gregorian · Jain · Malayalam · Tamil · Assamese · Odia · Sinhala · Nanakshahi · Solar Hijri ·
+                        Parsi/Zoroastrian · Japanese Era · and more
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 5 — WHO IT'S FOR
+════════════════════════════════════════ -->
+    <section id="audience">
+        <div class="container">
+            <span class="section-label reveal">Designed For</span>
+            <h2 class="audience-title reveal">
+                Built for <em>every keeper</em><br>of sacred time
+            </h2>
+            <p class="section-body reveal" style="max-width:520px; margin:0 auto;">
+                From personal planning to institutional observance management, Solunis serves people and teams that
+                depend on correct calendar context and trustworthy timing.
+            </p>
+
+            <div class="audience-grid">
+                <div class="audience-card reveal reveal-delay-1">
+                    <span class="audience-emoji">🛕</span>
+                    <div class="audience-role">Temple Priests</div>
+                    <p class="audience-desc">Precise Panchanga, Muhurta, and festival timing for daily puja and ceremony
+                        scheduling.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-2">
+                    <span class="audience-emoji">🧎</span>
+                    <div class="audience-role">Local Priests & Pandits</div>
+                    <p class="audience-desc">Portable, reliable timing on any device, including offline use for remote
+                        communities.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-3">
+                    <span class="audience-emoji">👨‍👩‍👧</span>
+                    <div class="audience-role">Families & Individuals</div>
+                    <p class="audience-desc">Find auspicious dates, follow observances, and manage reminders for
+                        weddings, travel, family events, and daily decisions.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-4">
+                    <span class="audience-emoji">🕌</span>
+                    <div class="audience-role">Religious Institutions</div>
+                    <p class="audience-desc">Multi-faith calendar management for mosques, synagogues, temples, churches,
+                        and monasteries.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-1">
+                    <span class="audience-emoji">🏢</span>
+                    <div class="audience-role">Enterprises</div>
+                    <p class="audience-desc">Holiday, observance, and reminder intelligence for HR systems, scheduling
+                        platforms, and global teams.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-2">
+                    <span class="audience-emoji">🏛</span>
+                    <div class="audience-role">Governments</div>
+                    <p class="audience-desc">Official national and regional holiday computation for civic systems and
+                        public services.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-3">
+                    <span class="audience-emoji">⚙️</span>
+                    <div class="audience-role">Developers</div>
+                    <p class="audience-desc">REST API infrastructure for calendar apps, faith-tech products, and
+                        institutional software.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-4">
+                    <span class="audience-emoji">📱</span>
+                    <div class="audience-role">App Publishers</div>
+                    <p class="audience-desc">Embed the Solunis engine into your existing app via SDK or API — without
+                        building from scratch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 6 — FESTIVAL INTELLIGENCE
+════════════════════════════════════════ -->
+    <section id="festivals">
+        <div class="container">
+            <div class="festival-layout">
+                <!-- Visual -->
+                <div class="festival-visual reveal">
+                    <div class="festival-globe">🌐</div>
+                    <div class="fest-dot fest-dot-1"><span class="fest-dot-icon">🕉</span> Maha Shivaratri</div>
+                    <div class="fest-dot fest-dot-2"><span class="fest-dot-icon">☪️</span> Ramadan begins</div>
+                    <div class="fest-dot fest-dot-3"><span class="fest-dot-icon">✡️</span> Purim · 14 Adar</div>
+                    <div class="fest-dot fest-dot-4"><span class="fest-dot-icon">☸️</span> Vesak Full Moon</div>
+                    <div class="fest-dot fest-dot-5"><span class="fest-dot-icon">🌱</span> Earth Day · Apr 22</div>
+                    <div class="fest-dot fest-dot-6"><span class="fest-dot-icon">🏔</span> Losar · Nepali New Year</div>
+                </div>
+
+                <!-- Content -->
+                <div class="reveal">
+                    <span class="section-label">Observance Intelligence</span>
+                    <h2 class="section-title">A living map of the world's <em>sacred moments</em></h2>
+                    <div class="sep"></div>
+                    <div class="festival-types">
+                        <div class="festival-type">
+                            <span class="ftype-icon">🛕</span>
+                            <div>
+                                <div class="ftype-title">Religious Festival Detection</div>
+                                <p class="ftype-desc">Hindu, Islamic, Jewish, Christian, Buddhist, Sikh, Jain, Parsi,
+                                    and more — correctly computed per tradition's calendar rules.</p>
+                            </div>
+                        </div>
+                        <div class="festival-type">
+                            <span class="ftype-icon">🏛</span>
+                            <div>
+                                <div class="ftype-title">National & Regional Holidays</div>
+                                <p class="ftype-desc">Official government holiday datasets for 190+ countries with
+                                    subnational and state-level resolution.</p>
+                            </div>
+                        </div>
+                        <div class="festival-type">
+                            <span class="ftype-icon">🌱</span>
+                            <div>
+                                <div class="ftype-title">Environmental Global Days</div>
+                                <p class="ftype-desc">Earth Day, World Water Day, Biodiversity Day, Climate Action Day —
+                                    all UN-designated environmental observances tracked automatically.</p>
+                            </div>
+                        </div>
+                        <div class="festival-type">
+                            <span class="ftype-icon">🗺</span>
+                            <div>
+                                <div class="ftype-title">Location-Aware Intelligence</div>
+                                <p class="ftype-desc">Solunis detects your location and surfaces the right mix of local,
+                                    national, and global observances in one view.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 7 — INTELLIGENCE ENGINE
+════════════════════════════════════════ -->
+    <section id="engine">
+        <div class="container">
+            <div class="engine-layout">
+                <div class="reveal">
+                    <span class="section-label">Under the Hood</span>
+                    <h2 class="section-title">Astronomical precision, <em>not approximation</em></h2>
+                    <div class="sep"></div>
+                    <p class="section-body">Solunis uses a deterministic astronomical computation model — the same class
+                        of algorithms used by observatories and space agencies — to deliver timing you can trust for
+                        rituals, legal documents, and institutional systems.</p>
+
+                    <div class="engine-metrics">
+                        <div class="metric-card">
+                            <div class="metric-num">±0.1″</div>
+                            <div class="metric-label">Solar longitude precision</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-num">±1s</div>
+                            <div class="metric-label">Sunrise/sunset accuracy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-num">9+</div>
+                            <div class="metric-label">Calendar systems</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-num">Real-time</div>
+                            <div class="metric-label">Transition detection</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="engine-steps reveal">
+                    <div class="engine-step">
+                        <div class="step-num">01</div>
+                        <div>
+                            <div class="step-title">Solar Longitude Computation</div>
+                            <p class="step-desc">High-precision solar position derived from Julian Day number and
+                                century-scale correction terms.</p>
+                        </div>
+                    </div>
+                    <div class="engine-step">
+                        <div class="step-num">02</div>
+                        <div>
+                            <div class="step-title">Lunar Longitude & Phase</div>
+                            <p class="step-desc">Moon's ecliptic longitude computed using multi-term perturbation series
+                                for accurate phase angles.</p>
+                        </div>
+                    </div>
+                    <div class="engine-step">
+                        <div class="step-num">03</div>
+                        <div>
+                            <div class="step-title">Tithi & Nakshatra Detection</div>
+                            <p class="step-desc">Phase-angle difference divided into 30 Tithis and 27 Nakshatras with
+                                exact transition timestamps.</p>
+                        </div>
+                    </div>
+                    <div class="engine-step">
+                        <div class="step-num">04</div>
+                        <div>
+                            <div class="step-title">Calendar System Projection</div>
+                            <p class="step-desc">Solar and lunar positions projected into each calendar system's epoch
+                                and intercalation rules simultaneously.</p>
+                        </div>
+                    </div>
+                    <div class="engine-step">
+                        <div class="step-num">05</div>
+                        <div>
+                            <div class="step-title">Location-Relative Timing</div>
+                            <p class="step-desc">All timing adjusted for geodetic coordinates, altitude, atmospheric
+                                refraction, and timezone offset.</p>
+                        </div>
+                    </div>
+                    <div class="engine-step">
+                        <div class="step-num">06</div>
+                        <div>
+                            <div class="step-title">Muhurta Quality Ranking</div>
+                            <p class="step-desc">Composite auspiciousness scores derived from the intersection of all
+                                five Panchanga elements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 8 — API PLATFORM
+════════════════════════════════════════ -->
+    <section id="api">
+        <div class="container">
+            <div class="api-layout">
+                <div class="reveal">
+                    <span class="section-label">Infrastructure Layer</span>
+                    <h2 class="section-title">The engine <em>other apps</em> run on</h2>
+                    <div class="sep"></div>
+                    <p class="section-body">The Solunis API helps developers and institutions embed astronomical
+                        calendar intelligence into their own applications without building it from scratch.</p>
+
+                    <div class="api-use-cases">
+                        <div class="api-use-case"><span class="auc-icon">📱</span> Calendar and productivity apps</div>
+                        <div class="api-use-case"><span class="auc-icon">🕌</span> Religious institution management
+                            systems</div>
+                        <div class="api-use-case"><span class="auc-icon">🏢</span> Enterprise HR and scheduling software
+                        </div>
+                        <div class="api-use-case"><span class="auc-icon">🏛</span> Government digital services platforms
+                        </div>
+                        <div class="api-use-case"><span class="auc-icon">🌐</span> News and media observance tracking
+                        </div>
+                        <div class="api-use-case"><span class="auc-icon">🔔</span> Notification and event trigger
+                            systems</div>
+                    </div>
+
+                    <div class="api-tiers">
+                        <div class="api-tier">
+                            <div class="tier-name">Free</div>
+                            <div class="tier-limit">100/day</div>
+                            <div class="tier-note">Developers</div>
+                        </div>
+                        <div class="api-tier">
+                            <div class="tier-name">Pro</div>
+                            <div class="tier-limit">10K/day</div>
+                            <div class="tier-note">Startups</div>
+                        </div>
+                        <div class="api-tier">
+                            <div class="tier-name">Enterprise</div>
+                            <div class="tier-limit">Unlimited</div>
+                            <div class="tier-note">Institutions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Window -->
+                <div class="reveal">
+                    <div class="code-window">
+                        <div class="code-titlebar">
+                            <span class="code-dot dot-r"></span>
+                            <span class="code-dot dot-y"></span>
+                            <span class="code-dot dot-g"></span>
+                            <span class="code-file">GET /v1/panchang · response.json</span>
+                        </div>
+                        <div class="code-body">
+                            <span class="c-punct">{</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"status"</span><span class="c-punct">:</span> <span
+                                class="c-str">"success"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"date"</span><span class="c-punct">:</span> <span
+                                class="c-str">"2026-03-01"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"location"</span><span class="c-punct">:</span> <span
+                                class="c-punct">{</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"lat"</span><span class="c-punct">:</span> <span
+                                class="c-num">28.6139</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"lon"</span><span class="c-punct">:</span> <span
+                                class="c-num">77.2090</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"tz"</span><span class="c-punct">:</span> <span
+                                class="c-str">"Asia/Kolkata"</span><br>
+                            &nbsp;&nbsp;<span class="c-punct">},</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"panchang"</span><span class="c-punct">:</span> <span
+                                class="c-punct">{</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"tithi"</span><span class="c-punct">:</span>
+                            <span class="c-str">"Shukla Shashthi"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"nakshatra"</span><span class="c-punct">:</span>
+                            <span class="c-str">"Rohini"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"yoga"</span><span class="c-punct">:</span>
+                            <span class="c-str">"Siddha"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"karana"</span><span class="c-punct">:</span>
+                            <span class="c-str">"Vanija"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"vara"</span><span class="c-punct">:</span>
+                            <span class="c-str">"Ravivar"</span><br>
+                            &nbsp;&nbsp;<span class="c-punct">},</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"sun"</span><span class="c-punct">:</span> <span
+                                class="c-punct">{</span> <span class="c-key">"rise"</span><span class="c-punct">:</span>
+                            <span class="c-str">"06:18"</span><span class="c-punct">,</span> <span
+                                class="c-key">"set"</span><span class="c-punct">:</span> <span
+                                class="c-str">"18:47"</span> <span class="c-punct">},</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"moon"</span><span class="c-punct">:</span> <span
+                                class="c-punct">{</span> <span class="c-key">"phase"</span><span
+                                class="c-punct">:</span> <span class="c-num">0.68</span><span class="c-punct">,</span>
+                            <span class="c-key">"rashi"</span><span class="c-punct">:</span> <span
+                                class="c-str">"Taurus"</span> <span class="c-punct">},</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"muhurat"</span><span class="c-punct">:</span> <span
+                                class="c-punct">[</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-punct">{</span> <span
+                                class="c-key">"name"</span><span class="c-punct">:</span> <span class="c-str">"Brahma
+                                Muhurat"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"start"</span><span
+                                class="c-punct">:</span> <span class="c-str">"04:42"</span><span
+                                class="c-punct">,</span> <span class="c-key">"quality"</span><span
+                                class="c-punct">:</span> <span class="c-str">"auspicious"</span> <span
+                                class="c-punct">}</span><br>
+                            &nbsp;&nbsp;<span class="c-punct">],</span><br>
+                            &nbsp;&nbsp;<span class="c-key">"calendars"</span><span class="c-punct">:</span> <span
+                                class="c-punct">{</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"hijri"</span><span class="c-punct">:</span>
+                            <span class="c-str">"1 Rajab 1447"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"hebrew"</span><span class="c-punct">:</span>
+                            <span class="c-str">"11 Adar 5786"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"chinese"</span><span class="c-punct">:</span>
+                            <span class="c-str">"4724 Wood Snake"</span><span class="c-punct">,</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">"nepali"</span><span class="c-punct">:</span>
+                            <span class="c-str">"16 Falgun 2082"</span><br>
+                            &nbsp;&nbsp;<span class="c-punct">}</span><br>
+                            <span class="c-punct">}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 9 — VISION
+════════════════════════════════════════ -->
+    <section id="vision">
+        <div class="vision-bg"></div>
+        <div class="container">
+            <div class="vision-quote">
+                <div class="vision-mark">"</div>
+                <h2 class="vision-headline reveal">
+                    One Planet.<br><em>One Celestial Reference.</em>
+                </h2>
+                <p class="vision-body reveal">
+                    Every culture marks time by the same sun and the same moon. Solunis unifies humanity's diverse
+                    relationship with celestial cycles — not by homogenizing traditions, but by grounding each one in
+                    shared astronomical truth.
+                </p>
+                <div class="vision-glyph reveal">
+                    <span>🕉</span><span>☪️</span><span>✡️</span><span>✝️</span><span>☸️</span><span>🪯</span><span>🔷</span><span>🔥</span><span>🐉</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     § 10 — FINAL CTA
+════════════════════════════════════════ -->
+    <section id="cta-final">
+        <div class="container">
+            <div class="cta-inner">
+                <span class="section-label reveal">Get Started</span>
+                <h2 class="cta-title reveal">
+                    Download for<br><em>your device</em>
+                </h2>
+                <p class="cta-sub reveal">Available across all major platforms. Free to start — institutional and
+                    enterprise plans available.</p>
+
+                <div class="cta-download-grid reveal">
+                    <a class="dl-card" href="#">
+                        <span class="dl-icon">🪟</span>
+                        <span class="dl-os">Windows</span>
+                        <span class="dl-note">Windows 10 / 11</span>
+                    </a>
+                    <a class="dl-card" href="#">
+                        <span class="dl-icon">🍎</span>
+                        <span class="dl-os">macOS</span>
+                        <span class="dl-note">macOS 12+</span>
+                    </a>
+                    <a class="dl-card" href="#">
+                        <span class="dl-icon">🐧</span>
+                        <span class="dl-os">Linux</span>
+                        <span class="dl-note">.deb / .AppImage</span>
+                    </a>
+                    <a class="dl-card" href="#">
+                        <span class="dl-icon">🤖</span>
+                        <span class="dl-os">Android</span>
+                        <span class="dl-note">Google Play Store</span>
+                    </a>
+                    <a class="dl-card" href="#">
+                        <span class="dl-icon">📱</span>
+                        <span class="dl-os">iOS</span>
+                        <span class="dl-note">Apple App Store</span>
+                    </a>
+                    <a class="dl-card" href="#">
+                        <span class="dl-icon">🌐</span>
+                        <span class="dl-os">Web App</span>
+                        <span class="dl-note">Any browser</span>
+                    </a>
+                </div>
+
+                <div class="cta-enterprise reveal">
+                    <a href="#" class="btn btn-outline btn-lg">Request Institutional Access</a>
+                    <a href="#" class="btn btn-outline btn-lg">Contact Enterprise Team →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="nav-brand" style="margin-bottom:0.75rem;">
+                    <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="7" fill="url(#sunGrad2)" />
+                        <circle cx="20" cy="20" r="18" stroke="rgba(232,184,75,0.2)" stroke-width="1" />
+                        <circle cx="20" cy="8" r="3.5" fill="url(#moonGrad2)" />
+                        <circle cx="31.5" cy="29.5" r="3" fill="url(#pulseGrad2)" />
+                        <circle cx="31.5" cy="29.5" r="5.5" stroke="rgba(86,201,160,0.28)" stroke-width="0.9" />
+                        <defs>
+                            <radialGradient id="sunGrad2">
+                                <stop offset="0%" stop-color="#fff5cc" />
+                                <stop offset="100%" stop-color="#e8923a" />
+                            </radialGradient>
+                            <radialGradient id="moonGrad2">
+                                <stop offset="0%" stop-color="#dce8f8" />
+                                <stop offset="100%" stop-color="#7898c4" />
+                            </radialGradient>
+                            <radialGradient id="pulseGrad2">
+                                <stop offset="0%" stop-color="#d7fff0" />
+                                <stop offset="100%" stop-color="#56c9a0" />
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <span style="font-family:var(--font-display); font-weight:700; font-size:1.1rem;">Solunis</span>
+                </div>
+                <p>Solar Lunar Intelligence System for calendars, observances, and reminders.</p>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="#">Panchanga Engine</a></li>
+                    <li><a href="#">Calendar Systems</a></li>
+                    <li><a href="#">Festival Intelligence</a></li>
+                    <li><a href="#">Muhurta Finder</a></li>
+                    <li><a href="#">Download App</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Developers</div>
+                <ul class="footer-links">
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">API Keys</a></li>
+                    <li><a href="#">SDKs</a></li>
+                    <li><a href="#">Status Page</a></li>
+                    <li><a href="#">Changelog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="#">About Solunis</a></li>
+                    <li><a href="#">Institutional Access</a></li>
+                    <li><a href="#">Enterprise</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Solunis. All rights reserved. Solar Lunar Intelligence System.</span>
+            <div class="footer-faiths" title="Serving all faiths">
+                <span>🕉</span><span>☪️</span><span>✡️</span><span>✝️</span><span>☸️</span><span>🪯</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+    <script>
+        /* ── THEME MANAGEMENT ── */
+        const themeAssets = {
+            dark: './solunis_logo_dark.png',
+            light: './solunis_logo_light.png'
+        };
+
+        function applyThemeAssets(theme) {
+            const logo = document.getElementById('siteLogo');
+            const favicon = document.getElementById('favicon');
+            const asset = themeAssets[theme] || themeAssets.dark;
+
+            if (logo) {
+                logo.src = asset;
+            }
+
+            if (favicon) {
+                favicon.href = asset;
+            }
+        }
+
+        (function initTheme() {
+            const saved = localStorage.getItem('solunis-theme');
+            const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            const theme = saved || preferred;
+            document.documentElement.setAttribute('data-theme', theme);
+            applyThemeAssets(theme);
+        })();
+
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('solunis-theme', next);
+            applyThemeAssets(next);
+        });
+
+        /* ── KEPLERIAN ORBIT MOTION ── */
+        (function initKeplerMotion() {
+            const earthOrbit = document.getElementById('earthOrbit');
+            const moonOrbit = document.getElementById('moonOrbit');
+            const earthOrbitGuide = document.getElementById('earthOrbitGuide');
+            const moonOrbitGuide = document.getElementById('moonOrbitGuide');
+
+            if (!earthOrbit || !moonOrbit || !earthOrbitGuide || !moonOrbitGuide) return;
+
+            const TAU = Math.PI * 2;
+            const earthPeriod = 18;
+            const moonPeriod = 5.5;
+            const earthApsis = -0.44;
+            const moonApsis = 0.92;
+            let startTime = null;
+
+            function solveKepler(meanAnomaly, eccentricity) {
+                let eccentricAnomaly = meanAnomaly;
+
+                for (let i = 0; i < 6; i += 1) {
+                    eccentricAnomaly -= (
+                        eccentricAnomaly - eccentricity * Math.sin(eccentricAnomaly) - meanAnomaly
+                    ) / (
+                        1 - eccentricity * Math.cos(eccentricAnomaly)
+                    );
+                }
+
+                return eccentricAnomaly;
+            }
+
+            function readOrbit(guide, apsisAngle) {
+                const a = guide.offsetWidth / 2;
+                const b = guide.offsetHeight / 2;
+                const eccentricity = Math.sqrt(Math.max(0, 1 - (b * b) / (a * a)));
+                const focusOffset = a * eccentricity;
+
+                return { a, b, eccentricity, apsisAngle, focusOffset };
+            }
+
+            function setGuideTransform(guide, orbit) {
+                const offsetX = -orbit.focusOffset * Math.cos(orbit.apsisAngle);
+                const offsetY = -orbit.focusOffset * Math.sin(orbit.apsisAngle);
+                guide.style.transform =
+                    `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px)) rotate(${orbit.apsisAngle}rad)`;
+            }
+
+            function getOrbitPoint(orbit, meanAnomaly) {
+                const eccentricAnomaly = solveKepler(meanAnomaly, orbit.eccentricity);
+                const localX = orbit.a * (Math.cos(eccentricAnomaly) - orbit.eccentricity);
+                const localY = orbit.b * Math.sin(eccentricAnomaly);
+                const cosAngle = Math.cos(orbit.apsisAngle);
+                const sinAngle = Math.sin(orbit.apsisAngle);
+
+                return {
+                    x: localX * cosAngle - localY * sinAngle,
+                    y: localX * sinAngle + localY * cosAngle
+                };
+            }
+
+            function configureGuides() {
+                setGuideTransform(earthOrbitGuide, readOrbit(earthOrbitGuide, earthApsis));
+                setGuideTransform(moonOrbitGuide, readOrbit(moonOrbitGuide, moonApsis));
+            }
+
+            function animate(now) {
+                if (startTime === null) {
+                    startTime = now;
+                    configureGuides();
+                }
+
+                const elapsed = (now - startTime) / 1000;
+                const earthOrbitData = readOrbit(earthOrbitGuide, earthApsis);
+                const moonOrbitData = readOrbit(moonOrbitGuide, moonApsis);
+
+                const earthPoint = getOrbitPoint(earthOrbitData, TAU * elapsed / earthPeriod);
+                const moonPoint = getOrbitPoint(moonOrbitData, TAU * elapsed / moonPeriod);
+
+                earthOrbit.style.transform = `translate(${earthPoint.x}px, ${earthPoint.y}px)`;
+                moonOrbit.style.transform = `translate(${moonPoint.x}px, ${moonPoint.y}px)`;
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', configureGuides);
+            requestAnimationFrame(animate);
+        })();
+
+        /* ── STAR FIELD GENERATION ── */
+        (function generateStars() {
+            const sf = document.getElementById('starField');
+            if (!sf) return;
+            const starData = [
+                [1, 0.5, 120, 20, 2.5, 0.3],
+                [1.5, 0.7, 60, 45, 3.5, 0.5],
+                [0.8, 0.4, 85, 65, 2, 0.2],
+                [1.2, 0.6, 140, 80, 4, 0.4],
+                [1, 0.5, 30, 90, 3, 0.1],
+                [0.7, 0.3, 170, 15, 2.5, 0.8],
+                [1.8, 0.9, 50, 130, 5, 0.6],
+                [1, 0.5, 95, 150, 3, 0.9],
+                [1.4, 0.7, 155, 170, 4, 0.2],
+                [0.9, 0.4, 200, 60, 2.5, 0.7],
+                [1.2, 0.6, 220, 100, 3.5, 1.1],
+                [0.8, 0.4, 240, 140, 2, 0.5],
+                [1.5, 0.8, 270, 20, 4.5, 0.3],
+                [1, 0.5, 290, 70, 3, 0.9],
+                [1.3, 0.6, 310, 110, 3.5, 1.4],
+                [0.7, 0.3, 330, 155, 2.5, 0.2],
+                [1.6, 0.8, 355, 30, 5, 1.2],
+                [1, 0.4, 375, 90, 3, 0.6],
+                [1.1, 0.5, 395, 135, 3, 0.8],
+                [0.9, 0.4, 415, 175, 2.5, 0.4],
+            ];
+            starData.forEach(([w, minOp, x, y, dur, delay]) => {
+                const s = document.createElement('div');
+                s.className = 'star';
+                Object.assign(s.style, {
+                    width: w + 'px', height: w + 'px',
+                    left: x + 'px', top: y + 'px',
+                    '--sd': dur + 's', '--sdl': delay + 's', '--so': minOp
+                });
+                sf.appendChild(s);
+            });
+        })();
+
+        /* ── SCROLL REVEAL ── */
+        (function initReveal() {
+            const els = document.querySelectorAll('.reveal');
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        obs.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            els.forEach(el => obs.observe(el));
+        })();
+
+        /* ── NAVBAR SCROLL EFFECT ── */
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 60) {
+                nav.style.paddingTop = '0.85rem';
+                nav.style.paddingBottom = '0.85rem';
+            } else {
+                nav.style.paddingTop = '1.25rem';
+                nav.style.paddingBottom = '1.25rem';
+            }
+        }, { passive: true });
+
+        /* ── SMOOTH ANCHOR ── */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
