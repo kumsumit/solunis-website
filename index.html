@@ -30,66 +30,66 @@
 
         /* ── DARK THEME ── */
         [data-theme="dark"] {
-            --bg-primary: #060912;
-            --bg-secondary: #0c1121;
-            --bg-card: #0f1628;
-            --bg-card-hover: #141c38;
-            --bg-glass: rgba(15, 22, 40, 0.7);
-            --bg-code: #080f1e;
+            --bg-primary: #0a0a1e;
+            --bg-secondary: #1a0a2e;
+            --bg-card: #2a1a3e;
+            --bg-card-hover: #3a2a4e;
+            --bg-glass: rgba(42, 26, 62, 0.7);
+            --bg-code: #0f0a1e;
 
-            --text-primary: #eef0f8;
-            --text-secondary: #8a9ab5;
-            --text-muted: #4a5670;
-            --text-accent: #f0c060;
+            --text-primary: #f0e6ff;
+            --text-secondary: #b8a0d4;
+            --text-muted: #6a5a8a;
+            --text-accent: #d34fc8;
 
-            --gold: #e8b84b;
-            --gold-dim: #8a6c28;
-            --gold-glow: rgba(232, 184, 75, 0.18);
+            --gold: #ffc107;
+            --gold-dim: #a67c00;
+            --gold-glow: rgba(255, 193, 7, 0.18);
             --silver: #c4cde0;
-            --lunar: #8da8cc;
-            --solar: #f5c842;
-            --jade: #56c9a0;
-            --rose: #e07080;
-            --celestial: #7ab0e8;
+            --lunar: #6a3a5f;
+            --solar: #ffc107;
+            --jade: #3aa4ae;
+            --rose: #a43a5f;
+            --celestial: #2196f3;
 
             --border: rgba(255, 255, 255, 0.07);
-            --border-accent: rgba(232, 184, 75, 0.25);
+            --border-accent: rgba(211, 79, 200, 0.25);
             --shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
             --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
 
-            --orbital-bg: radial-gradient(ellipse at 50% 40%, #0e1a38 0%, #060912 70%);
+            --orbital-bg: radial-gradient(ellipse at 50% 40%, #3a2a4e 0%, #0a0a1e 70%);
         }
 
         /* ── LIGHT THEME ── */
         [data-theme="light"] {
-            --bg-primary: #faf8f4;
-            --bg-secondary: #f2ede4;
+            --bg-primary: #f0e6ff;
+            --bg-secondary: #e6d4f0;
             --bg-card: #ffffff;
-            --bg-card-hover: #fdf9f0;
+            --bg-card-hover: #f5f0ff;
             --bg-glass: rgba(255, 255, 255, 0.8);
             --bg-code: #1a1a2e;
 
-            --text-primary: #14100a;
-            --text-secondary: #5a5040;
-            --text-muted: #9a8f80;
-            --text-accent: #b8860a;
+            --text-primary: #1a0a2e;
+            --text-secondary: #4a2a5a;
+            --text-muted: #7a5a8a;
+            --text-accent: #d34fc8;
 
-            --gold: #c8860e;
-            --gold-dim: #d4a84b;
-            --gold-glow: rgba(200, 134, 14, 0.12);
+            --gold: #ff9000;
+            --gold-dim: #a67c00;
+            --gold-glow: rgba(255, 144, 0, 0.12);
             --silver: #6a7080;
-            --lunar: #4a6898;
-            --solar: #c87814;
-            --jade: #2a9870;
-            --rose: #c04858;
-            --celestial: #3870b8;
+            --lunar: #6a3a5f;
+            --solar: #ff9000;
+            --jade: #3aa4ae;
+            --rose: #a43a5f;
+            --celestial: #2196f3;
 
             --border: rgba(0, 0, 0, 0.08);
-            --border-accent: rgba(200, 134, 14, 0.3);
+            --border-accent: rgba(211, 79, 200, 0.3);
             --shadow: 0 24px 80px rgba(0, 0, 0, 0.08);
             --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
 
-            --orbital-bg: radial-gradient(ellipse at 50% 40%, #f5ede0 0%, #faf8f4 70%);
+            --orbital-bg: radial-gradient(ellipse at 50% 40%, #e6d4f0 0%, #f0e6ff 70%);
         }
 
         /* ═══════════════════════════════════════════
@@ -359,7 +359,7 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: radial-gradient(circle, #fff5cc 0%, #f5c842 35%, #e8923a 70%, #c4601a 100%);
+            background: radial-gradient(circle, #fff5cc 0%, #ffc107 35%, #ff9000 70%, #a67c00 100%);
             box-shadow:
                 0 0 0 12px rgba(245, 200, 66, 0.08),
                 0 0 0 28px rgba(245, 200, 66, 0.05),
@@ -373,13 +373,13 @@
 
             0%,
             100% {
-                box-shadow: 0 0 0 12px rgba(245, 200, 66, 0.08), 0 0 0 28px rgba(245, 200, 66, 0.05),
-                    0 0 60px rgba(245, 200, 66, 0.35), 0 0 120px rgba(232, 146, 58, 0.2);
+                box-shadow: 0 0 0 12px rgba(255, 193, 7, 0.08), 0 0 0 28px rgba(255, 193, 7, 0.05),
+                    0 0 60px rgba(255, 193, 7, 0.35), 0 0 120px rgba(255, 144, 0, 0.2);
             }
 
             50% {
-                box-shadow: 0 0 0 16px rgba(245, 200, 66, 0.10), 0 0 0 40px rgba(245, 200, 66, 0.06),
-                    0 0 80px rgba(245, 200, 66, 0.45), 0 0 160px rgba(232, 146, 58, 0.25);
+                box-shadow: 0 0 0 16px rgba(255, 193, 7, 0.10), 0 0 0 40px rgba(255, 193, 7, 0.06),
+                    0 0 80px rgba(255, 193, 7, 0.45), 0 0 160px rgba(255, 144, 0, 0.25);
             }
         }
 
@@ -439,34 +439,7 @@
             overflow: hidden;
         }
 
-        .earth-body::before,
-        .earth-body::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(82, 178, 116, 0.92);
-            filter: saturate(1.1);
-        }
 
-        .earth-body::before {
-            width: 16px;
-            height: 10px;
-            top: 9px;
-            left: 6px;
-            transform: rotate(-18deg);
-            box-shadow:
-                8px 8px 0 -3px rgba(72, 156, 98, 0.9),
-                16px 5px 0 -5px rgba(72, 156, 98, 0.82);
-        }
-
-        .earth-body::after {
-            width: 12px;
-            height: 8px;
-            right: 5px;
-            bottom: 9px;
-            transform: rotate(24deg);
-            box-shadow: -12px -8px 0 -4px rgba(72, 156, 98, 0.82);
-        }
 
         .earth-orbit>.orbit-ring {
             top: 0;
@@ -1193,8 +1166,8 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, rgba(232, 184, 75, 0.12), transparent 60%),
-                radial-gradient(circle at 65% 65%, rgba(86, 201, 160, 0.08), transparent 60%),
+            background: radial-gradient(circle at 35% 35%, rgba(255, 193, 7, 0.12), transparent 60%),
+                radial-gradient(circle at 65% 65%, rgba(58, 164, 174, 0.08), transparent 60%),
                 var(--bg-card);
             border: 1px solid var(--border);
             width: 340px;
@@ -1214,11 +1187,11 @@
 
             0%,
             100% {
-                box-shadow: 0 0 80px rgba(232, 184, 75, 0.06);
+                box-shadow: 0 0 80px rgba(255, 193, 7, 0.06);
             }
 
             50% {
-                box-shadow: 0 0 120px rgba(232, 184, 75, 0.12);
+                box-shadow: 0 0 120px rgba(255, 193, 7, 0.12);
             }
         }
 
