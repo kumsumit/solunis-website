@@ -236,47 +236,134 @@
         /* Theme Toggle */
         .theme-toggle {
             position: relative;
-            width: 52px;
-            height: 28px;
-            background: var(--border);
-            border-radius: 14px;
-            border: 1px solid var(--border-accent);
+            width: 72px;
+            height: 38px;
+            padding: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.92) 0 1.4px, transparent 2.4px),
+                radial-gradient(circle at 66% 70%, rgba(255, 255, 255, 0.62) 0 1.2px, transparent 2.2px),
+                radial-gradient(circle at 82% 26%, rgba(196, 205, 224, 0.64) 0 1px, transparent 2px),
+                linear-gradient(135deg, rgba(10, 10, 30, 0.92), rgba(42, 26, 62, 0.94));
+            border-radius: 999px;
+            border: 1px solid rgba(255, 193, 7, 0.28);
             cursor: pointer;
-            transition: background 0.3s;
+            transition: background 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo),
+                box-shadow 0.35s var(--ease-out-expo);
             flex-shrink: 0;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+                0 10px 28px rgba(0, 0, 0, 0.22),
+                0 0 24px rgba(255, 193, 7, 0.08);
         }
 
         .theme-toggle::before {
             content: '';
             position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 20px;
-            height: 20px;
+            inset: 6px 8px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(196, 205, 224, 0.42);
+            transform: rotate(-14deg);
+            opacity: 0.9;
+            transition: transform 0.35s var(--ease-out-expo), opacity 0.35s var(--ease-out-expo);
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 7px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            background: var(--gold);
-            transition: transform 0.3s var(--ease-out-expo), background 0.3s;
-            box-shadow: 0 2px 8px rgba(232, 184, 75, 0.4);
+            background:
+                radial-gradient(circle at 34% 30%, #fff8d5 0 18%, transparent 19%),
+                radial-gradient(circle, #ffc107 0 48%, #ff9000 72%, #a67c00 100%);
+            box-shadow:
+                0 0 0 6px rgba(255, 193, 7, 0.14),
+                0 0 22px rgba(255, 193, 7, 0.62);
+            transition: transform 0.45s var(--ease-out-expo), background 0.35s var(--ease-out-expo),
+                box-shadow 0.35s var(--ease-out-expo);
+        }
+
+        [data-theme="light"] .theme-toggle {
+            background:
+                radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.95) 0 1.4px, transparent 2.4px),
+                radial-gradient(circle at 74% 25%, rgba(255, 193, 7, 0.5) 0 1.2px, transparent 2.2px),
+                radial-gradient(circle at 16% 72%, rgba(58, 164, 174, 0.42) 0 1px, transparent 2px),
+                linear-gradient(135deg, #fff8e1, #e9f7ff 55%, #f0e6ff);
+            border-color: rgba(255, 144, 0, 0.4);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+                0 10px 28px rgba(255, 144, 0, 0.12);
         }
 
         [data-theme="light"] .theme-toggle::before {
-            transform: translateX(24px);
+            transform: rotate(14deg);
+            opacity: 0.72;
+        }
+
+        [data-theme="light"] .theme-toggle::after {
+            transform: translateX(30px) rotate(180deg);
+            background:
+                radial-gradient(circle at 64% 42%, transparent 0 36%, #f7fbff 37% 62%, #c4cde0 83%),
+                radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0 12%, transparent 13%);
+            box-shadow:
+                0 0 0 6px rgba(196, 205, 224, 0.16),
+                0 0 22px rgba(196, 205, 224, 0.56);
         }
 
         .theme-icon {
             position: absolute;
             top: 50%;
-            transform: translateY(-50%);
-            font-size: 0.65rem;
+            z-index: 2;
             pointer-events: none;
         }
 
-        .theme-icon.moon {
-            left: 7px;
+        .theme-icon.orbit-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--jade);
+            box-shadow: 0 0 10px rgba(58, 164, 174, 0.75);
+            transform: translate(47px, -50%);
+            transition: transform 0.45s var(--ease-out-expo), background 0.35s var(--ease-out-expo),
+                box-shadow 0.35s var(--ease-out-expo);
         }
 
-        .theme-icon.sun {
-            right: 6px;
+        [data-theme="light"] .theme-icon.orbit-dot {
+            transform: translate(17px, -50%);
+            background: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 144, 0, 0.55);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--gold);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+                0 12px 30px rgba(0, 0, 0, 0.22),
+                0 0 28px var(--gold-glow);
+        }
+
+        .theme-toggle:active::after {
+            transform: scale(0.92);
+        }
+
+        [data-theme="light"] .theme-toggle:active::after {
+            transform: translateX(30px) rotate(180deg) scale(0.92);
+        }
+
+        .theme-toggle .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+            pointer-events: none;
         }
 
         .btn {
@@ -2026,9 +2113,10 @@
         </ul>
 
         <div class="nav-right">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                <span class="theme-icon moon">🌙</span>
-                <span class="theme-icon sun">☀️</span>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+                aria-pressed="false">
+                <span class="theme-icon orbit-dot" aria-hidden="true"></span>
+                <span class="sr-only">Toggle theme</span>
             </button>
             <a href="#platforms" class="btn btn-primary" style="font-size:0.82rem; padding:0.55rem 1.25rem;">Get
                 App</a>
@@ -2787,6 +2875,7 @@
             const footerLogo = document.getElementById('footerLogo');
             const favicon = document.getElementById('favicon');
             const themeColor = document.querySelector('meta[name="theme-color"]');
+            const themeToggle = document.getElementById('themeToggle');
             const asset = themeAssets[theme] || themeAssets.dark;
 
             if (headerLogo) {
@@ -2803,6 +2892,12 @@
 
             if (themeColor) {
                 themeColor.content = theme === 'light' ? '#f0e6ff' : '#0a0a1e';
+            }
+
+            if (themeToggle) {
+                const isLight = theme === 'light';
+                themeToggle.setAttribute('aria-pressed', String(isLight));
+                themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
             }
         }
 

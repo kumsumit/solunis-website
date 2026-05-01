@@ -4,44 +4,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solunis Privacy Policy</title>
-    <meta name="description" content="Privacy Policy for Solunis, the Solar Lunar Intelligence System.">
-    <link id="favicon" rel="icon" type="image/png" href="./logo.png">
+    <title>Privacy Policy — Solunis</title>
+    <meta name="description"
+        content="Privacy Policy for Solunis, covering calendar intelligence, reminders, location-based timing, diagnostics, and user choices.">
+    <meta name="theme-color" content="#0a0a1e">
+    <meta property="og:title" content="Solunis Privacy Policy">
+    <meta property="og:description"
+        content="How Solunis handles data for calendar intelligence, observances, reminders, and location-based timing.">
+    <meta property="og:image" content="./logo.png">
+    <meta property="og:type" content="website">
+    <link id="favicon" rel="icon" type="image/png" href="./favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=DM+Sans:wght@300;400;500;700&amp;display=swap"
         rel="stylesheet">
     <style>
         :root {
             --font-display: 'Playfair Display', Georgia, serif;
             --font-body: 'DM Sans', system-ui, sans-serif;
             --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --nav-height: 74px;
         }
 
         [data-theme="dark"] {
-            --bg-primary: #060912;
-            --bg-secondary: #0c1121;
-            --bg-card: rgba(15, 22, 40, 0.78);
-            --text-primary: #eef0f8;
-            --text-secondary: #98a7c1;
-            --text-muted: #66748f;
-            --gold: #e8b84b;
-            --jade: #56c9a0;
+            --bg-primary: #0a0a1e;
+            --bg-secondary: #1a0a2e;
+            --bg-card: rgba(42, 26, 62, 0.74);
+            --bg-glass: rgba(42, 26, 62, 0.72);
+            --text-primary: #f0e6ff;
+            --text-secondary: #b8a0d4;
+            --text-muted: #7d6c9a;
+            --gold: #ffc107;
+            --jade: #3aa4ae;
+            --rose: #a43a5f;
             --border: rgba(255, 255, 255, 0.08);
-            --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            --border-accent: rgba(255, 193, 7, 0.24);
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+            --orbital-bg: radial-gradient(ellipse at 45% 0%, rgba(255, 193, 7, 0.15), transparent 38%),
+                radial-gradient(ellipse at 90% 14%, rgba(58, 164, 174, 0.13), transparent 30%),
+                linear-gradient(180deg, #0a0a1e 0%, #120922 48%, #0a0a1e 100%);
         }
 
         [data-theme="light"] {
-            --bg-primary: #faf8f4;
-            --bg-secondary: #f2ede4;
-            --bg-card: rgba(255, 255, 255, 0.88);
-            --text-primary: #14100a;
-            --text-secondary: #5b5144;
-            --text-muted: #8d8476;
-            --gold: #c8860e;
-            --jade: #2a9870;
+            --bg-primary: #f0e6ff;
+            --bg-secondary: #e6d4f0;
+            --bg-card: rgba(255, 255, 255, 0.84);
+            --bg-glass: rgba(255, 255, 255, 0.78);
+            --text-primary: #1a0a2e;
+            --text-secondary: #4a2a5a;
+            --text-muted: #7a5a8a;
+            --gold: #ff9000;
+            --jade: #2c8e97;
+            --rose: #a43a5f;
             --border: rgba(0, 0, 0, 0.08);
+            --border-accent: rgba(255, 144, 0, 0.28);
             --shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            --orbital-bg: radial-gradient(ellipse at 45% 0%, rgba(255, 144, 0, 0.13), transparent 38%),
+                radial-gradient(ellipse at 90% 14%, rgba(58, 164, 174, 0.12), transparent 30%),
+                linear-gradient(180deg, #f0e6ff 0%, #fbf8ff 46%, #f0e6ff 100%);
         }
 
         *,
@@ -58,15 +78,37 @@
             margin: 0;
             font-family: var(--font-body);
             color: var(--text-primary);
-            background:
-                radial-gradient(circle at top, rgba(232, 184, 75, 0.12), transparent 32%),
-                radial-gradient(circle at 85% 20%, rgba(86, 201, 160, 0.10), transparent 24%),
-                var(--bg-primary);
+            background: var(--orbital-bg);
             line-height: 1.7;
+            transition: background 0.35s var(--ease), color 0.35s var(--ease);
         }
 
         a {
             color: inherit;
+        }
+
+        body::selection {
+            background: var(--gold);
+            color: #0a0800;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            transform: translateY(-140%);
+            padding: 0.65rem 0.9rem;
+            border-radius: 6px;
+            background: var(--gold);
+            color: #0a0800;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s var(--ease);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
         }
 
         .page-shell {
@@ -80,8 +122,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 1rem 1.5rem;
-            background: rgba(10, 16, 30, 0.72);
+            gap: 1rem;
+            min-height: var(--nav-height);
+            padding: 0.9rem 1.5rem;
+            background: var(--bg-glass);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border-bottom: 1px solid var(--border);
@@ -101,23 +145,142 @@
             flex-shrink: 0;
         }
 
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
         .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 0.45rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
             color: var(--text-secondary);
             text-decoration: none;
             font-size: 0.92rem;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
 
         .back-link:hover {
             color: var(--text-primary);
+            border-color: var(--border-accent);
+            background: rgba(255, 193, 7, 0.08);
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 72px;
+            height: 38px;
+            padding: 0;
+            overflow: hidden;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 193, 7, 0.28);
+            background:
+                radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.92) 0 1.4px, transparent 2.4px),
+                radial-gradient(circle at 66% 70%, rgba(255, 255, 255, 0.62) 0 1.2px, transparent 2.2px),
+                radial-gradient(circle at 82% 26%, rgba(196, 205, 224, 0.64) 0 1px, transparent 2px),
+                linear-gradient(135deg, rgba(10, 10, 30, 0.92), rgba(42, 26, 62, 0.94));
+            cursor: pointer;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+                0 10px 28px rgba(0, 0, 0, 0.22),
+                0 0 24px rgba(255, 193, 7, 0.08);
+            transition: background 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .theme-toggle::before {
+            content: "";
+            position: absolute;
+            inset: 6px 8px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(196, 205, 224, 0.42);
+            opacity: 0.9;
+            transform: rotate(-14deg);
+            transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+        }
+
+        .theme-toggle::after {
+            content: "";
+            position: absolute;
+            left: 9px;
+            top: 7px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 34% 30%, #fff8d5 0 18%, transparent 19%),
+                radial-gradient(circle, #ffc107 0 48%, #ff9000 72%, #a67c00 100%);
+            box-shadow:
+                0 0 0 6px rgba(255, 193, 7, 0.14),
+                0 0 22px rgba(255, 193, 7, 0.62);
+            transition: transform 0.45s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        [data-theme="light"] .theme-toggle {
+            background:
+                radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.95) 0 1.4px, transparent 2.4px),
+                radial-gradient(circle at 74% 25%, rgba(255, 193, 7, 0.5) 0 1.2px, transparent 2.2px),
+                radial-gradient(circle at 16% 72%, rgba(58, 164, 174, 0.42) 0 1px, transparent 2px),
+                linear-gradient(135deg, #fff8e1, #e9f7ff 55%, #f0e6ff);
+            border-color: rgba(255, 144, 0, 0.4);
+        }
+
+        [data-theme="light"] .theme-toggle::before {
+            opacity: 0.72;
+            transform: rotate(14deg);
+        }
+
+        [data-theme="light"] .theme-toggle::after {
+            transform: translateX(30px) rotate(180deg);
+            background:
+                radial-gradient(circle at 64% 42%, transparent 0 36%, #f7fbff 37% 62%, #c4cde0 83%),
+                radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0 12%, transparent 13%);
+            box-shadow:
+                0 0 0 6px rgba(196, 205, 224, 0.16),
+                0 0 22px rgba(196, 205, 224, 0.56);
+        }
+
+        .theme-dot {
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--jade);
+            box-shadow: 0 0 10px rgba(58, 164, 174, 0.75);
+            transform: translate(47px, -50%);
+            transition: transform 0.45s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        [data-theme="light"] .theme-dot {
+            transform: translate(17px, -50%);
+            background: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 144, 0, 0.55);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .container {
-            width: min(980px, calc(100% - 2rem));
+            width: min(1160px, calc(100% - 2rem));
             margin: 0 auto;
         }
 
         .hero {
-            padding: 5rem 0 2.5rem;
+            padding: 5.5rem 0 2.5rem;
         }
 
         .eyebrow {
@@ -154,6 +317,38 @@
             font-size: 1.04rem;
         }
 
+        .policy-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .summary-card {
+            min-height: 130px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .summary-kicker {
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
         .meta-row {
             display: flex;
             flex-wrap: wrap;
@@ -176,10 +371,51 @@
         .policy-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 28px;
+            border-radius: 10px;
             box-shadow: var(--shadow);
-            padding: 2rem;
+            padding: 2.2rem;
             margin: 1.5rem 0 4rem;
+        }
+
+        .policy-layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+            margin: 1.5rem 0 4rem;
+        }
+
+        .policy-nav {
+            position: sticky;
+            top: calc(var(--nav-height) + 1rem);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-card);
+            padding: 1rem;
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.10);
+        }
+
+        .policy-nav-title {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .policy-nav a {
+            display: block;
+            padding: 0.42rem 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            line-height: 1.35;
+            transition: color 0.2s;
+        }
+
+        .policy-nav a:hover {
+            color: var(--gold);
         }
 
         .policy-card p,
@@ -192,10 +428,11 @@
         }
 
         .policy-card h2 {
-            margin: 2rem 0 0.75rem;
+            margin: 2.25rem 0 0.75rem;
             font-size: 1.35rem;
             font-family: var(--font-display);
             color: var(--text-primary);
+            scroll-margin-top: calc(var(--nav-height) + 1rem);
         }
 
         .policy-card h2:first-of-type {
@@ -213,10 +450,11 @@
 
         .notice {
             padding: 1rem 1.1rem;
+            border: 1px solid rgba(58, 164, 174, 0.24);
             border-left: 3px solid var(--jade);
-            background: rgba(86, 201, 160, 0.08);
-            border-radius: 14px;
-            margin: 1rem 0 1.35rem;
+            background: rgba(58, 164, 174, 0.08);
+            border-radius: 8px;
+            margin: 0 0 1.75rem;
         }
 
         .notice p:last-child {
@@ -229,9 +467,40 @@
             font-size: 0.92rem;
         }
 
+        .back-link:focus-visible,
+        .brand:focus-visible,
+        .theme-toggle:focus-visible,
+        .policy-nav a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 960px) {
+            .policy-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .policy-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .policy-nav {
+                position: static;
+            }
+        }
+
         @media (max-width: 720px) {
             .topbar {
                 padding: 0.95rem 1rem;
+            }
+
+            .topbar-actions {
+                gap: 0.55rem;
+            }
+
+            .back-link {
+                padding: 0.45rem 0.7rem;
+                font-size: 0.84rem;
             }
 
             .hero {
@@ -240,22 +509,41 @@
 
             .policy-card {
                 padding: 1.35rem;
-                border-radius: 22px;
+                border-radius: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.001ms !important;
             }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to policy</a>
     <div class="page-shell">
         <header class="topbar">
-            <a href="/index.html" class="brand">
+            <a href="./index.html" class="brand" aria-label="Solunis home">
                 <img id="siteLogo" class="brand-logo" src="./logo.png" alt="Solunis" width="3055" height="2766">
             </a>
-            <a class="back-link" href="/index.html">Back to site</a>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+                    aria-pressed="false">
+                    <span class="theme-dot" aria-hidden="true"></span>
+                    <span class="sr-only">Toggle theme</span>
+                </button>
+                <a class="back-link" href="./index.html">Back to site</a>
+            </div>
         </header>
 
-        <main class="container">
+        <main class="container" id="main">
             <section class="hero">
                 <div class="eyebrow">Privacy Policy</div>
                 <h1>Your data,<br>handled with care.</h1>
@@ -266,15 +554,52 @@
                     <div class="meta-pill">Last updated: March 23, 2026</div>
                     <div class="meta-pill">Applies to: Solunis apps and website</div>
                 </div>
+
+                <div class="policy-summary" aria-label="Privacy policy summary">
+                    <div class="summary-card">
+                        <div class="summary-kicker">Purpose limited</div>
+                        <p>Information is used to run calendar, observance, location timing, reminder, support, and
+                            reliability features.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-kicker">No sale of data</div>
+                        <p>Solunis does not sell personal information. Sharing is limited to service, legal, safety, or
+                            security needs.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-kicker">User controls</div>
+                        <p>You can manage permissions such as location, notifications, saved reminders, and app
+                            preferences.</p>
+                    </div>
+                </div>
             </section>
 
-            <section class="policy-card">
-                <div class="notice">
-                    <p>This page is a project privacy policy draft for Solunis. You should review it with your product
-                        and legal requirements before publishing it as a final production policy.</p>
-                </div>
+            <div class="policy-layout">
+                <aside class="policy-nav" aria-label="Privacy policy sections">
+                    <div class="policy-nav-title">Sections</div>
+                    <a href="#information">1. Information We Use</a>
+                    <a href="#why">2. Why We Use It</a>
+                    <a href="#location">3. Location Data</a>
+                    <a href="#reminders">4. Reminders</a>
+                    <a href="#calendar-data">5. Calendar Data</a>
+                    <a href="#storage">6. Data Storage</a>
+                    <a href="#sharing">7. Sharing</a>
+                    <a href="#analytics">8. Diagnostics</a>
+                    <a href="#choices">9. Your Choices</a>
+                    <a href="#retention">10. Retention</a>
+                    <a href="#children">11. Children</a>
+                    <a href="#security">12. Security</a>
+                    <a href="#changes">13. Changes</a>
+                    <a href="#contact">14. Contact</a>
+                </aside>
 
-                <h2>1. Information We Use</h2>
+                <section class="policy-card">
+                    <div class="notice">
+                        <p>This policy is written in plain language for Solunis users. It should be reviewed alongside
+                            the final product behavior, platform settings, and legal requirements before each release.</p>
+                    </div>
+
+                <h2 id="information">1. Information We Use</h2>
                 <p>Solunis is designed to work with date, time, calendar, observance, and reminder features. Depending
                     on the feature you use, the app may use:</p>
                 <ul>
@@ -287,7 +612,7 @@
                     <li>Usage and diagnostic information, such as crash reports or performance information</li>
                 </ul>
 
-                <h2>2. Why We Use It</h2>
+                <h2 id="why">2. Why We Use It</h2>
                 <p>We use information only to operate and improve Solunis. This may include:</p>
                 <ul>
                     <li>Showing the correct calendar systems, festival dates, and observance context</li>
@@ -297,14 +622,14 @@
                     <li>Maintaining reliability, security, and supportability of the app</li>
                 </ul>
 
-                <h2>3. Location Data</h2>
+                <h2 id="location">3. Location Data</h2>
                 <p>Some Solunis features depend on location. For example, sunrise, sunset, local observances,
                     timezone-aware reminders, and calendar defaults may rely on your current place or approximate
                     location.</p>
                 <p>If you do not grant precise location access, Solunis may still use a manually selected city, saved
                     timezone, or approximate location when supported.</p>
 
-                <h2>4. Reminders and Notifications</h2>
+                <h2 id="reminders">4. Reminders and Notifications</h2>
                 <p>When you create reminders, Solunis stores the information needed to trigger those reminders on time.
                     This may include:</p>
                 <ul>
@@ -316,17 +641,17 @@
                 <p>Reminder data is used only to provide reminder functionality and related user experience features.
                 </p>
 
-                <h2>5. Calendar and Observance Data</h2>
+                <h2 id="calendar-data">5. Calendar and Observance Data</h2>
                 <p>Solunis may process selected traditions, countries, regional preferences, or institution-specific
                     settings so the app can show the right calendar systems, holidays, observances, and festival rules
                     for your context.</p>
 
-                <h2>6. Data Storage</h2>
+                <h2 id="storage">6. Data Storage</h2>
                 <p>Some settings and reminder information may be stored on your device so the app can continue working
                     properly between sessions. If cloud sync, online accounts, or server-side storage are added in the
                     future, this policy should be updated to reflect those details clearly.</p>
 
-                <h2>7. Sharing of Information</h2>
+                <h2 id="sharing">7. Sharing of Information</h2>
                 <p>We do not sell your personal information. Information may be shared only when necessary to:</p>
                 <ul>
                     <li>Provide core app functionality through service providers or infrastructure partners</li>
@@ -334,12 +659,12 @@
                     <li>Protect the rights, security, and safety of users, the service, or the public</li>
                 </ul>
 
-                <h2>8. Analytics and Diagnostics</h2>
+                <h2 id="analytics">8. Analytics and Diagnostics</h2>
                 <p>We may use limited technical diagnostics, crash reporting, or performance data to understand
                     reliability issues and improve the product. This information should be limited to what is reasonably
                     necessary for maintenance and improvement.</p>
 
-                <h2>9. Your Choices</h2>
+                <h2 id="choices">9. Your Choices</h2>
                 <p>You may be able to control or update information through your device settings or the Solunis app,
                     including:</p>
                 <ul>
@@ -349,32 +674,33 @@
                     <li>Saved timezone, language, or tradition preferences</li>
                 </ul>
 
-                <h2>10. Data Retention</h2>
+                <h2 id="retention">10. Data Retention</h2>
                 <p>We keep information only for as long as it is needed for the feature involved, for operational
                     support, or to meet legal and security obligations. Device-stored preferences and reminders may
                     remain until you change or delete them.</p>
 
-                <h2>11. Children’s Privacy</h2>
+                <h2 id="children">11. Children’s Privacy</h2>
                 <p>Solunis is not intended to knowingly collect personal information from children in violation of
                     applicable law. If you believe information from a child has been provided improperly, it should be
                     removed as required by law and platform policy.</p>
 
-                <h2>12. Security</h2>
+                <h2 id="security">12. Security</h2>
                 <p>We take reasonable measures to protect information used by Solunis. However, no method of storage or
                     transmission is completely secure, so no absolute guarantee can be made.</p>
 
-                <h2>13. Changes to This Policy</h2>
+                <h2 id="changes">13. Changes to This Policy</h2>
                 <p>We may update this policy from time to time as Solunis evolves. If material changes are made, the
                     updated date at the top of this page should be revised and, where appropriate, users should be
                     notified.</p>
 
-                <h2>14. Contact</h2>
-                <p>If you have questions about this Privacy Policy or how Solunis handles data, add your support or
-                    privacy contact details here before publication.</p>
-            </section>
+                <h2 id="contact">14. Contact</h2>
+                <p>If you have questions about this Privacy Policy or how Solunis handles data, contact Solunis through
+                    the support or privacy channel listed in the app or on the website.</p>
+                </section>
+            </div>
 
             <div class="footer">
-                <p>Solunis Privacy Policy draft. Review before production release.</p>
+                <p>Solunis Privacy Policy. Last updated March 23, 2026.</p>
             </div>
         </main>
     </div>
@@ -387,6 +713,8 @@
         function applyThemeAssets(theme) {
             const logo = document.getElementById('siteLogo');
             const favicon = document.getElementById('favicon');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const themeToggle = document.getElementById('themeToggle');
             const asset = themeAssets[theme] || themeAssets.dark;
 
             if (logo) {
@@ -394,7 +722,17 @@
             }
 
             if (favicon) {
-                favicon.href = asset;
+                favicon.href = './favicon.png';
+            }
+
+            if (themeColor) {
+                themeColor.content = theme === 'light' ? '#f0e6ff' : '#0a0a1e';
+            }
+
+            if (themeToggle) {
+                const isLight = theme === 'light';
+                themeToggle.setAttribute('aria-pressed', String(isLight));
+                themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
             }
         }
 
@@ -405,6 +743,14 @@
             document.documentElement.setAttribute('data-theme', theme);
             applyThemeAssets(theme);
         })();
+
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('solunis-theme', next);
+            applyThemeAssets(next);
+        });
     </script>
 </body>
 
