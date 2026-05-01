@@ -4,13 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solunis — Solar Lunar Intelligence System</title>
+    <title>Solunis — Multi-Calendar Intelligence for Sacred &amp; Ordinary Time</title>
     <meta name="description"
-        content="Solunis means Solar Lunar Intelligence System: a multi-calendar platform for festivals, astronomical timing, observances, and reminders across many calendar systems, traditions, and devices.">
+        content="Solunis unifies sacred and ordinary life through intelligent solar, lunar, festival, holiday, and reminder scheduling across many calendar systems.">
+    <meta name="theme-color" content="#0a0a1e">
+    <meta property="og:title" content="Solunis — Multi-Calendar Intelligence">
+    <meta property="og:description"
+        content="Solar and lunar calendar intelligence for festivals, observances, holidays, auspicious timing, and reminders.">
+    <meta property="og:image" content="./logo.png">
+    <meta property="og:type" content="website">
     <link id="favicon" rel="icon" type="image/png" href="./favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&amp;family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&amp;family=DM+Mono:wght@300;400;500&amp;display=swap"
         rel="stylesheet">
 
     <style>
@@ -26,6 +32,7 @@
             /* Motion */
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
             --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+            --nav-height: 82px;
         }
 
         /* ── DARK THEME ── */
@@ -116,6 +123,30 @@
             line-height: 1.7;
             overflow-x: hidden;
             transition: background 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+        }
+
+        body::selection {
+            background: var(--gold);
+            color: #0a0800;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 2000;
+            transform: translateY(-140%);
+            padding: 0.65rem 0.9rem;
+            border-radius: 6px;
+            background: var(--gold);
+            color: #0a0800;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s var(--ease-out-expo);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
         }
 
         /* ═══════════════════════════════════════════
@@ -268,6 +299,7 @@
             background: var(--gold);
             color: #0a0800;
             border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.12);
         }
 
         .btn-primary:hover {
@@ -298,7 +330,7 @@
    HERO SECTION
 ═══════════════════════════════════════════ */
         #hero {
-            min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -306,7 +338,7 @@
             position: relative;
             overflow: hidden;
             text-align: center;
-            padding: 8rem 2rem 6rem;
+            padding: 8.5rem 2rem 5.5rem;
             background: var(--orbital-bg);
         }
 
@@ -489,6 +521,27 @@
             animation: fadeUp 0.8s var(--ease-out-expo) both;
         }
 
+        .hero-product-mark {
+            position: relative;
+            z-index: 10;
+            width: clamp(76px, 12vw, 118px);
+            height: clamp(76px, 12vw, 118px);
+            margin-bottom: 1.35rem;
+            border-radius: 26px;
+            border: 1px solid var(--border-accent);
+            background: color-mix(in srgb, var(--bg-glass) 88%, transparent);
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow-card);
+            animation: fadeUp 0.8s 0.05s var(--ease-out-expo) both;
+        }
+
+        .hero-product-mark img {
+            width: 72%;
+            height: 72%;
+            object-fit: contain;
+        }
+
         .eyebrow-dot {
             width: 6px;
             height: 6px;
@@ -540,6 +593,29 @@
             animation: fadeUp 0.8s 0.2s var(--ease-out-expo) both;
         }
 
+        .hero-proof {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.8s 0.25s var(--ease-out-expo) both;
+        }
+
+        .proof-pill {
+            padding: 0.42rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bg-card) 72%, transparent);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
         .hero-cta {
             display: flex;
             gap: 1rem;
@@ -578,6 +654,15 @@
             letter-spacing: 0.08em;
             margin-top: 0.3rem;
             text-transform: uppercase;
+        }
+
+        .hero-note {
+            position: relative;
+            z-index: 10;
+            margin-top: 1.15rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            animation: fadeUp 0.8s 0.5s var(--ease-out-expo) both;
         }
 
         /* ── SCROLL INDICATOR ── */
@@ -627,6 +712,7 @@
 ═══════════════════════════════════════════ */
         section {
             padding: 7rem 2rem;
+            scroll-margin-top: var(--nav-height);
         }
 
         .container {
@@ -904,6 +990,29 @@
             -webkit-appearance: none;
             font-family: inherit;
             line-height: inherit;
+            min-height: 48px;
+        }
+
+        .platform-pill.is-live {
+            border-color: rgba(58, 164, 174, 0.65);
+            color: var(--text-primary);
+        }
+
+        .platform-status {
+            margin-left: 0.15rem;
+            padding: 0.12rem 0.45rem;
+            border-radius: 999px;
+            background: var(--gold-glow);
+            color: var(--gold);
+            font-family: var(--font-mono);
+            font-size: 0.58rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .platform-pill.is-live .platform-status {
+            background: rgba(58, 164, 174, 0.14);
+            color: var(--jade);
         }
 
         .platform-pill:hover {
@@ -1729,6 +1838,14 @@
             color: var(--gold);
         }
 
+        .footer-links a:focus-visible,
+        .nav-links a:focus-visible,
+        .btn:focus-visible,
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+        }
+
         .footer-bottom {
             max-width: 1200px;
             margin: 2.5rem auto 0;
@@ -1802,6 +1919,8 @@
 
             .hero-stats {
                 gap: 1.75rem;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .cap-grid {
@@ -1829,6 +1948,15 @@
                 grid-template-columns: 1fr;
             }
 
+            .nav-right {
+                gap: 0.75rem;
+            }
+
+            .nav-right .btn {
+                padding: 0.55rem 0.8rem !important;
+                font-size: 0.76rem !important;
+            }
+
             .orbital-system {
                 width: 400px;
                 height: 400px;
@@ -1848,17 +1976,43 @@
                 width: 340px;
                 height: 286px;
             }
+
+            .festival-visual {
+                height: 380px;
+            }
+
+            .fest-dot {
+                max-width: 11rem;
+                white-space: normal;
+                line-height: 1.25;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.001ms !important;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- ═══════════════════════════════════════
      NAVBAR
 ════════════════════════════════════════ -->
     <nav>
-        <a href="#" class="nav-brand">
+        <a href="#hero" class="nav-brand" aria-label="Solunis home">
             <img id="siteLogo" class="brand-logo" src="./logo.png" alt="Solunis" width="3055" height="2766">
         </a>
 
@@ -1876,10 +2030,12 @@
                 <span class="theme-icon moon">🌙</span>
                 <span class="theme-icon sun">☀️</span>
             </button>
-            <a href="#platforms" class="btn btn-primary" style="font-size:0.82rem; padding:0.55rem 1.25rem;">Download
+            <a href="#platforms" class="btn btn-primary" style="font-size:0.82rem; padding:0.55rem 1.25rem;">Get
                 App</a>
         </div>
     </nav>
+
+    <main id="main">
 
     <!-- ═══════════════════════════════════════
      § 1 — HERO
@@ -1906,24 +2062,35 @@
         </div>
 
         <!-- Content -->
+        <div class="hero-product-mark" aria-hidden="true">
+            <img src="./logo.png" alt="">
+        </div>
+
         <div class="hero-eyebrow">
             <span class="eyebrow-dot"></span>
-            Multi-Calendar · Festivals · Reminders
+            Sacred Time · Civil Time · Daily Planning
         </div>
 
         <h1 class="hero-headline">
-            One place for <br><em>every calendar that matters</em>
+            One calm place for <br><em>every calendar that matters</em>
         </h1>
 
         <p class="hero-sub">
-            <strong>Solunis</strong> means <strong>Solar Lunar Intelligence System</strong>: one cross-platform app for
-            many calendar systems, observances, precise astronomical timing, and reminders.
+            <strong>Solunis</strong> brings solar, lunar, sacred, regional, and civil calendars into one intelligent app
+            for observances, auspicious timing, holidays, and reminders.
         </p>
+
+        <div class="hero-proof" aria-label="Solunis highlights">
+            <span class="proof-pill">Android live</span>
+            <span class="proof-pill">30+ calendar systems</span>
+            <span class="proof-pill">Location-aware timing</span>
+        </div>
 
         <div class="hero-cta">
             <a href="#platforms" class="btn btn-primary btn-lg">
-                <span>⬇</span> Download the App
+                <span aria-hidden="true">⬇</span> Download Solunis
             </a>
+            <a href="#capabilities" class="btn btn-outline btn-lg">Explore Features</a>
         </div>
 
         <div class="hero-stats">
@@ -1940,10 +2107,12 @@
                 <div class="hero-stat-label">Reminders</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-num">Real-time</div>
+                <div class="hero-stat-num">Local</div>
                 <div class="hero-stat-label">Festival Updates</div>
             </div>
         </div>
+
+        <p class="hero-note">Available now on Android. Desktop, iOS, and web releases are in progress.</p>
 
         <div class="scroll-indicator">
             <div class="scroll-chevron"></div>
@@ -1987,7 +2156,7 @@
                 </div>
                 <div class="cap-cell reveal reveal-delay-1">
                     <span class="cap-icon">🌍</span>
-                    <div class="cap-title">National & Regional Holidays</div>
+                    <div class="cap-title">National &amp; Regional Holidays</div>
                     <p class="cap-desc">Government-grade holiday datasets for 190+ countries, with regional and
                         state-level granularity for enterprise and institutional use.</p>
                 </div>
@@ -2019,13 +2188,13 @@
     <section id="platforms">
         <div class="container">
             <div class="reveal">
-                <span class="section-label">Downloads & Availability</span>
+                <span class="section-label">Downloads &amp; Availability</span>
             </div>
             <h2 class="platform-headline reveal">
                 One Solunis download,<br><em>for every major platform</em>
             </h2>
-            <p class="platform-sub reveal">Explore where Solunis is launching next. Desktop, mobile, and web access
-                are all part of the same roadmap, with release work currently in progress for each platform.</p>
+            <p class="platform-sub reveal">Android access is live. Desktop, iOS, Linux, and web releases are part of the
+                same roadmap and will follow as each build becomes ready.</p>
 
             <div class="platform-grid reveal">
                 <button type="button" class="platform-pill" data-platform="Windows">
@@ -2034,7 +2203,7 @@
                             <path d="M2 3.6 11 2v9H2Zm10 7.4h10V1l-10 1.4Zm-10 1h9v9L2 19.4Zm10 0h10v10.6L12 21.2Z" />
                         </svg>
                     </span>
-                    Windows
+                    Windows <span class="platform-status">Soon</span>
                 </button>
                 <button type="button" class="platform-pill" data-platform="macOS">
                     <span class="platform-icon" aria-hidden="true">
@@ -2043,24 +2212,30 @@
                                 d="M16.67 12.62c.03 2.86 2.5 3.81 2.53 3.83-.02.07-.39 1.34-1.27 2.65-.76 1.13-1.55 2.26-2.8 2.28-1.23.02-1.62-.73-3.03-.73-1.41 0-1.85.71-3 .75-1.2.05-2.12-1.2-2.89-2.32-1.57-2.27-2.77-6.42-1.16-9.22.8-1.39 2.23-2.27 3.79-2.3 1.18-.02 2.3.8 3.03.8.73 0 2.1-.99 3.54-.84.6.02 2.28.24 3.36 1.82-.09.05-2 .98-1.98 3.28ZM14.39 5.1c.63-.76 1.06-1.82.94-2.88-.91.04-2.01.6-2.66 1.35-.59.68-1.1 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.27Z" />
                         </svg>
                     </span>
-                    macOS
+                    macOS <span class="platform-status">Soon</span>
                 </button>
                 <button type="button" class="platform-pill" data-platform="Linux">
-                    <span class="platform-icon emoji" aria-hidden="true">🐧</span>
-                    Linux
+                    <span class="platform-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 14.5Zm2.5-.3a.3.3 0 0 0-.3.3v9c0 .17.13.3.3.3h11a.3.3 0 0 0 .3-.3v-9a.3.3 0 0 0-.3-.3Zm.9 12.9h9.2l.7 2.7H6.7Zm2-9.65 1.55 1.55-1.55 1.55-1.1-1.1.45-.45-.45-.45Zm3.1 2.7h4v1.6h-4Z" />
+                        </svg>
+                    </span>
+                    Linux <span class="platform-status">Soon</span>
                 </button>
-                <a href="https://play.google.com/store/apps/details?id=com.kumpali.solunis" class="platform-pill" data-platform="Android">
+                <a href="https://play.google.com/store/apps/details?id=com.kumpali.solunis" class="platform-pill is-live"
+                    data-platform="Android" aria-label="Download Solunis for Android on Google Play">
                     <span class="platform-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
                             <path
                                 d="m7.1 5.2-.9-1.6a.6.6 0 1 1 1-.6l1 1.8a10.4 10.4 0 0 1 7.6 0l1-1.8a.6.6 0 1 1 1 .6L17 5.2c2 1 3.3 2.7 3.5 4.8H3.6c.2-2 1.5-3.8 3.5-4.8Zm1.7 7.1v6.1a1.6 1.6 0 0 1-3.2 0v-5.7H4.4v4.9a1.6 1.6 0 0 1-3.2 0v-7.4c0-.7.6-1.3 1.3-1.3h19c.7 0 1.3.6 1.3 1.3v7.4a1.6 1.6 0 0 1-3.2 0v-4.9h-1.2v5.7a1.6 1.6 0 0 1-3.2 0v-6.1Zm.1-4.5a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm6.2 0a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z" />
                         </svg>
                     </span>
-                    Android
+                    Android <span class="platform-status">Live</span>
                 </a>
                 <button type="button" class="platform-pill" data-platform="iOS">
                     <span class="platform-icon emoji" aria-hidden="true">📱</span>
-                    iOS
+                    iOS <span class="platform-status">Soon</span>
                 </button>
                 <button type="button" class="platform-pill" data-platform="Web App">
                     <span class="platform-icon" aria-hidden="true">
@@ -2069,10 +2244,11 @@
                                 d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm6.9 6h-3a15.6 15.6 0 0 0-1.3-3.2A8 8 0 0 1 18.9 8ZM12 4.1A13.8 13.8 0 0 1 13.9 8h-3.8A13.8 13.8 0 0 1 12 4.1ZM4.1 14a7.8 7.8 0 0 1 0-4h3.5a17 17 0 0 0 0 4Zm1 2h3a15.6 15.6 0 0 0 1.3 3.2A8 8 0 0 1 5.1 16ZM8.1 8h-3A8 8 0 0 1 9.4 4.8 15.6 15.6 0 0 0 8.1 8Zm3.9 11.9A13.8 13.8 0 0 1 10.1 16h3.8A13.8 13.8 0 0 1 12 19.9ZM14.3 14H9.7a14.8 14.8 0 0 1 0-4h4.6a14.8 14.8 0 0 1 0 4Zm.3 5.2A15.6 15.6 0 0 0 15.9 16h3A8 8 0 0 1 14.6 19.2ZM16.4 14a17 17 0 0 0 0-4h3.5a7.8 7.8 0 0 1 0 4Z" />
                         </svg>
                     </span>
-                    Web App
+                    Web App <span class="platform-status">Soon</span>
                 </button>
             </div>
-            <div class="platform-tagline reveal">Choose a platform to check availability · Releases coming soon</div>
+            <div class="platform-tagline reveal">Choose a platform to check availability · Android opens Google Play
+            </div>
         </div>
     </section>
 
@@ -2178,13 +2354,13 @@
                 </div>
                 <div class="audience-card reveal reveal-delay-2">
                     <span class="audience-emoji">🧎</span>
-                    <div class="audience-role">Local Priests & Pandits</div>
+                    <div class="audience-role">Local Priests &amp; Pandits</div>
                     <p class="audience-desc">Portable, reliable timing on any device, including offline use for remote
                         communities.</p>
                 </div>
                 <div class="audience-card reveal reveal-delay-3">
                     <span class="audience-emoji">👨‍👩‍👧</span>
-                    <div class="audience-role">Families & Individuals</div>
+                    <div class="audience-role">Families &amp; Individuals</div>
                     <p class="audience-desc">Find auspicious dates, follow observances, and manage reminders for
                         weddings, travel, family events, and daily decisions.</p>
                 </div>
@@ -2256,7 +2432,7 @@
                         <div class="festival-type">
                             <span class="ftype-icon">🏛</span>
                             <div>
-                                <div class="ftype-title">National & Regional Holidays</div>
+                                <div class="ftype-title">National &amp; Regional Holidays</div>
                                 <p class="ftype-desc">Official government holiday datasets for 190+ countries with
                                     subnational and state-level resolution.</p>
                             </div>
@@ -2307,7 +2483,7 @@
                             <div class="metric-label">Sunrise/sunset accuracy</div>
                         </div>
                         <div class="metric-card">
-                            <div class="metric-num">9+</div>
+                            <div class="metric-num">30+</div>
                             <div class="metric-label">Calendar systems</div>
                         </div>
                         <div class="metric-card">
@@ -2329,7 +2505,7 @@
                     <div class="engine-step">
                         <div class="step-num">02</div>
                         <div>
-                            <div class="step-title">Lunar Longitude & Phase</div>
+                            <div class="step-title">Lunar Longitude &amp; Phase</div>
                             <p class="step-desc">Moon's ecliptic longitude computed using multi-term perturbation series
                                 for accurate phase angles.</p>
                         </div>
@@ -2337,7 +2513,7 @@
                     <div class="engine-step">
                         <div class="step-num">03</div>
                         <div>
-                            <div class="step-title">Tithi & Nakshatra Detection</div>
+                            <div class="step-title">Tithi &amp; Nakshatra Detection</div>
                             <p class="step-desc">Phase-angle difference divided into 30 Tithis and 27 Nakshatras with
                                 exact transition timestamps.</p>
                         </div>
@@ -2525,18 +2701,20 @@
             <div class="cta-inner">
                 <span class="section-label reveal">Get Started</span>
                 <h2 class="cta-title reveal">
-                    Be first to use<br><em>Solunis when it launches</em>
+                    Start with Solunis<br><em>on Android today</em>
                 </h2>
-                <p class="cta-sub reveal">Platform availability is now tracked above in one place. If you want early
-                    access, rollout updates, or institutional onboarding, use the options below.</p>
+                <p class="cta-sub reveal">Download the live Android app now, or explore the API and institutional
+                    roadmap for deeper calendar intelligence.</p>
 
                 <div class="cta-enterprise reveal">
-                    <a href="#" class="btn btn-outline btn-lg">Request Institutional Access</a>
-                    <a href="#" class="btn btn-outline btn-lg">Contact Enterprise Team →</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.kumpali.solunis"
+                        class="btn btn-primary btn-lg">Download on Android</a>
+                    <a href="#api" class="btn btn-outline btn-lg">Explore API Access</a>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- ═══════════════════════════════════════
      FOOTER
@@ -2547,39 +2725,39 @@
                 <div class="nav-brand" style="margin-bottom:0.75rem;">
                     <img id="footerLogo" class="brand-logo" src="./logo.png" alt="Solunis" width="3055" height="2766">
                 </div>
-                <p>Solar Lunar Intelligence System for calendars, observances, and reminders.</p>
+                <p>Intelligent solar and lunar calendar system for observances, holidays, and reminders.</p>
             </div>
 
             <div>
                 <div class="footer-col-title">Platform</div>
                 <ul class="footer-links">
-                    <li><a href="#">Panchanga Engine</a></li>
-                    <li><a href="#">Calendar Systems</a></li>
-                    <li><a href="#">Festival Intelligence</a></li>
-                    <li><a href="#">Muhurta Finder</a></li>
-                    <li><a href="#">Download App</a></li>
+                    <li><a href="#engine">Panchanga Engine</a></li>
+                    <li><a href="#calendars">Calendar Systems</a></li>
+                    <li><a href="#festivals">Festival Intelligence</a></li>
+                    <li><a href="#capabilities">Muhurta Finder</a></li>
+                    <li><a href="#platforms">Download App</a></li>
                 </ul>
             </div>
 
             <div>
                 <div class="footer-col-title">Developers</div>
                 <ul class="footer-links">
-                    <li><a href="#">API Documentation</a></li>
-                    <li><a href="#">API Keys</a></li>
-                    <li><a href="#">SDKs</a></li>
-                    <li><a href="#">Status Page</a></li>
-                    <li><a href="#">Changelog</a></li>
+                    <li><a href="#api">API Overview</a></li>
+                    <li><a href="#api">API Keys</a></li>
+                    <li><a href="#api">SDKs</a></li>
+                    <li><a href="#platforms">Release Status</a></li>
+                    <li><a href="#platforms">Changelog</a></li>
                 </ul>
             </div>
 
             <div>
                 <div class="footer-col-title">Company</div>
                 <ul class="footer-links">
-                    <li><a href="#">About Solunis</a></li>
-                    <li><a href="#">Institutional Access</a></li>
-                    <li><a href="#">Enterprise</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#vision">About Solunis</a></li>
+                    <li><a href="#api">Institutional Access</a></li>
+                    <li><a href="#api">Enterprise</a></li>
+                    <li><a href="#cta-final">Contact</a></li>
+                    <li><a href="./privacy-policy.html">Privacy Policy</a></li>
                 </ul>
             </div>
         </div>
@@ -2608,6 +2786,7 @@
             const headerLogo = document.getElementById('siteLogo');
             const footerLogo = document.getElementById('footerLogo');
             const favicon = document.getElementById('favicon');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
             const asset = themeAssets[theme] || themeAssets.dark;
 
             if (headerLogo) {
@@ -2619,7 +2798,11 @@
             }
 
             if (favicon) {
-                favicon.href = asset;
+                favicon.href = './favicon.png';
+            }
+
+            if (themeColor) {
+                themeColor.content = theme === 'light' ? '#f0e6ff' : '#0a0a1e';
             }
         }
 
@@ -2642,7 +2825,7 @@
         /* ── PLATFORM AVAILABILITY TOAST ── */
         (function initPlatformToast() {
             const toast = document.getElementById('platformToast');
-            const platformButtons = document.querySelectorAll('.platform-pill');
+            const platformButtons = document.querySelectorAll('button.platform-pill');
             let toastTimer;
 
             if (!toast || !platformButtons.length) return;
@@ -2817,7 +3000,9 @@
         /* ── SMOOTH ANCHOR ── */
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', e => {
-                const target = document.querySelector(a.getAttribute('href'));
+                const href = a.getAttribute('href');
+                if (!href || href === '#') return;
+                const target = document.querySelector(href);
                 if (target) {
                     e.preventDefault();
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
